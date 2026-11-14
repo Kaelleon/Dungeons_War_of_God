@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public abstract class ShooterBase : MonoBehaviour
 {
     [Header("Disparo")]
-    [SerializeField] protected Bullet bulletPrefab;
+    [SerializeField] public Bullet bulletPrefab;
     [SerializeField] protected Transform firePoint;
     [SerializeField] protected float fireRate = 0.3f; // segundos entre disparos
 

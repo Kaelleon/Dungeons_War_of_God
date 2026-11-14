@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eed4775f888fdba4281992d51ac78653, type: 3}
+  m_Name: Loki_H3_Linaje
+  m_EditorClassIdentifier: Assembly-CSharp::LokiLineageAbility
+  abilityName: Linaje Monstruoso
+  description: 
+  icon: {fileID: 0}
+  cooldown: 5
+  fenrirPrefab: {fileID: 2279245399298380218, guid: 7fa27990de7217d44977e8a73267ba42, type: 3}
+  jormungandrPrefab: {fileID: 5321519616876453223, guid: bb68262be932b0e43acbeead3cf4bbbf, type: 3}
+  summonDuration: 8
+  buffDuration: 6
+  speedBoost: 1.6
+  poisonExtraDamage: 15

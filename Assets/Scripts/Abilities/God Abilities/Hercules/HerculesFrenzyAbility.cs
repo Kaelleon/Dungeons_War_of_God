@@ -1,0 +1,33 @@
+using System.Collections;
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "Hercules_H3_Colera", menuName = "Habilidades/Hercules Colera")]
+public class HerculesFrenzyAbility : AbilityLogic
+{
+    public float duration = 5f;
+    public int extraDamage = 35;
+    public float attackSpeedBoost = 2f;
+    // La resistencia extrema se simulará curando un poco o dando inmunidad parcial, 
+    // pero como ya tiene el escudo, le daremos pura agresividad.
+
+    public override void Activate(Transform playerTransform)
+    {
+        playerTransform.GetComponent<MonoBehaviour>().StartCoroutine(FrenzyRoutine(playerTransform));
+    }
+
+    private IEnumerator FrenzyRoutine(Transform player)
+    {
+        MeleeAttack melee = player.GetComponentInChildren<MeleeAttack>(true);
+        if (melee == null) yield break;
+
+        melee.AttackDamage += extraDamage;
+        melee.AttackSpeedMultiplier += attackSpeedBoost;
+
+        // Efecto de cámara o color rojo aquí si lo deseas
+
+        yield return new WaitForSeconds(duration);
+
+        melee.AttackDamage -= extraDamage;
+        melee.AttackSpeedMultiplier -= attackSpeedBoost;
+    }
+}
