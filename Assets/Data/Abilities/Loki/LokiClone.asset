@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aefa30f03566d14eaf0146baaa53595, type: 3}
   m_Name: LokiClone
   m_EditorClassIdentifier: Assembly-CSharp::LokiCloneAbility
-  abilityName: "Clon del Enga\xF1o"
-  description: Crea un clon que atrae a los enemigos durante 5 segundos. Ideal para
-    escapar de los Cazadores o ganar espacio cuando te acorralan.
-  icon: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
+  abilityName: Clon Ilusorio
+  description: "Genera una copia m\xE1gica exacta que atrae la atenci\xF3n y distrae
+    a los enemigos durante un tiempo limitado"
+  icon: {fileID: 5762964619451691618, guid: 0031cf0dd6e7a0b47804e3252c4a696c, type: 3}
   cooldown: 8
   clonePrefab: {fileID: 1950301458487501374, guid: bee3eb62b807f784d8abf840fe4eb6ac, type: 3}
   cloneDuration: 5

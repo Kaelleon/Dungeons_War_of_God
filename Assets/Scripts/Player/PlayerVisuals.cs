@@ -18,5 +18,9 @@ public class PlayerVisuals : MonoBehaviour
             animator.runtimeAnimatorController = data.animatorController;
         else if (data.gameSprite != null && spriteRenderer != null)
             spriteRenderer.sprite = data.gameSprite;
+
+        // Avisa a PlayerAnimation qué parámetros tiene el controller nuevo
+        PlayerAnimation playerAnimation = GetComponent<PlayerAnimation>();
+        if (playerAnimation != null) playerAnimation.Refresh();
     }
 }

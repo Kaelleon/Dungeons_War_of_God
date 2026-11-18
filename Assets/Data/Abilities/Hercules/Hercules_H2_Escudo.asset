@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Hercules_H2_Escudo
   m_EditorClassIdentifier: Assembly-CSharp::HerculesShieldAbility
   abilityName: Piel de Nemea
-  description: 
-  icon: {fileID: 0}
+  description: "Obtiene un escudo temporal que bloquea gran cantidad de da\xF1o y
+    lo hace inmune a ser empujado o interrumpido."
+  icon: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
   cooldown: 5
   duration: 4
   shieldVisualPrefab: {fileID: 0}

@@ -16,16 +16,17 @@ MonoBehaviour:
   characterClass: Asesino
   portrait: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
   fullBody: {fileID: -1509966652741187204, guid: 2cc1591805c2fe04ba0c1e895125d682, type: 3}
+  attackStyle: 0
   maxHealth: 90
   defensePercent: 10
   moveSpeedMultiplier: 1.5
   attackPoints: 100
   attackSpeedMultiplier: 1.6
   evasionMultiplier: 1.4
+  attackHitDelay: 0.33
   abilities:
   - {fileID: 11400000, guid: 74aba0141128b7e4c8ca16306ae21a6f, type: 2}
-  - {fileID: 11400000, guid: 124cc10be42d03644aaca929a076766a, type: 2}
-  - {fileID: 11400000, guid: 88eca17896250fd4890a84d8944c6d96, type: 2}
+  - {fileID: 11400000, guid: 6d31b258b0fd8604ba41cd623780b376, type: 2}
+  - {fileID: 11400000, guid: 6ff8679f1cb1f184d88d2dec5c3aed32, type: 2}
   gameSprite: {fileID: -1509966652741187204, guid: 2cc1591805c2fe04ba0c1e895125d682, type: 3}
-  animatorController: {fileID: 0}
-  godPrefab: {fileID: 0}
+  animatorController: {fileID: 22100000, guid: c8380e00de93b70459184172fadfbce2, type: 2}

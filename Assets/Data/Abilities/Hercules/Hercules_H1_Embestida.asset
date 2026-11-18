@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Hercules_H1_Embestida
   m_EditorClassIdentifier: Assembly-CSharp::HerculesChargeAbility
   abilityName: "Embestida de Jabal\xED"
-  description: 
-  icon: {fileID: 0}
+  description: "H\xE9rcules carga violentamente hacia adelante, arrastrando y aplastando
+    a todos los enemigos en su camino."
+  icon: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
   cooldown: 5
   dashSpeed: 20
   duration: 0.4

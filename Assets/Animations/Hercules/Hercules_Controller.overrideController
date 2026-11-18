@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Hercules_Controller
+  m_Controller: {fileID: 9100000, guid: be6ab07bbbc1a0c4188cdf6173c6fa8e, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 8eda9f5ac232dfb48ac8c8467823d295, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 3e00c62b2940c8e4a98cd8f52ff05c01, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 826cf63523420264d9d0e44d8661b4ac, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ad0144e20ba1a384eb76e74e8b7715a0, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 81d00ce2d0a73df46b4bb9a0d21d4a40, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 57cce47dc206bf140b9d052deb6c5dae, type: 2}

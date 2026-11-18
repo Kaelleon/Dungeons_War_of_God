@@ -21,6 +21,8 @@ public class CharacterData : ScriptableObject
     public int attackPoints = 10;
     public float attackSpeedMultiplier = 1f;
     public float evasionMultiplier = 1f;
+    [Tooltip("Segundos desde que empieza la animación de ataque hasta el frame donde pega")]
+    public float attackHitDelay = 0f;
 
     [Header("Abilities")]
     public AbilityData[] abilities = new AbilityData[3];
@@ -28,4 +30,5 @@ public class CharacterData : ScriptableObject
     [Header("In-Game")]
     public Sprite gameSprite;                            // sprite del campeón en la arena (si no usas animaciones)
     public RuntimeAnimatorController animatorController; // opcional: animaciones de este dios
+
 }

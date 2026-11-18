@@ -72,6 +72,7 @@ public class GameFlowManager : MonoBehaviour
         MeleeAttack melee = playerMovement.GetComponentInChildren<MeleeAttack>(true);
         if (melee != null)
         {
+            melee.HitDelay = data.attackHitDelay;
             melee.AttackSpeedMultiplier = data.attackSpeedMultiplier;
             melee.AttackDamage = data.attackPoints;
         }

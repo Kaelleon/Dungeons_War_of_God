@@ -29,6 +29,7 @@ public class MeleeAttack : MonoBehaviour
     private float nextAttackTime;
     private Vector2 aimDirection = Vector2.right;
     private readonly HashSet<GameObject> hitThisSwing = new HashSet<GameObject>();
+    public float HitDelay { get => hitDelay; set => hitDelay = value; }
 
     private void Awake()
     {
@@ -57,13 +58,14 @@ public class MeleeAttack : MonoBehaviour
 
         if (slashVisual != null) StartCoroutine(ShowSlash(direction));
 
-        if (hitDelay <= 0f) ApplyHit(direction);
-        else StartCoroutine(HitAfterDelay(direction));
+        float scaledDelay = hitDelay / Mathf.Max(0.1f, AttackSpeedMultiplier); // la animación también se acelera
+        if (scaledDelay <= 0f) ApplyHit(direction);
+        else StartCoroutine(HitAfterDelay(direction, scaledDelay));
     }
 
-    private IEnumerator HitAfterDelay(Vector2 direction)
+    private IEnumerator HitAfterDelay(Vector2 direction, float delay)
     {
-        yield return new WaitForSeconds(hitDelay);
+        yield return new WaitForSeconds(delay);
         if (!ShooterBase.AttacksEnabled) yield break;
         ApplyHit(direction);
     }

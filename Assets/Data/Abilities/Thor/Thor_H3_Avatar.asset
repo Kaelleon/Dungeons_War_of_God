@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Thor_H3_Avatar
   m_EditorClassIdentifier: Assembly-CSharp::ThorAvatarAbility
   abilityName: Avatar de la Tormenta
-  description: 
-  icon: {fileID: 0}
+  description: "Invoca rel\xE1mpagos del cielo contra los enemigos cercanos y otorga
+    aumento temporal de da\xF1o, velocidad de ataque y movimiento."
+  icon: {fileID: -4395618254921720797, guid: fac41e83c7f43ee40b8dfe6a4a6c4063, type: 3}
   cooldown: 5
   detectionRadius: 8
   lightningDamage: 40

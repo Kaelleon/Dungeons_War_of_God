@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c9dc04baf9bcc14b9290d356de59354, type: 3}
   m_Name: ThorSmash
   m_EditorClassIdentifier: Assembly-CSharp::ThorSmashAbility
-  abilityName: Martillazo
-  description: "Invoca un rayo que cae sobre el enemigo m\xE1s cercano, le inflige
-    da\xF1o y lo aturde durante 2 segundos"
-  icon: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
+  abilityName: Choque Atronador
+  description: "Impacta el martillo contra el suelo, desplegando una c\xFApula expansiva
+    de rayos que inflige da\xF1o masivo en \xE1rea"
+  icon: {fileID: 5767034713019165297, guid: 84736699a711cea4a9ed5c8cb1b2a6dd, type: 3}
   cooldown: 5
   damage: 50
   radius: 4

@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: AtaqueDistancia
   m_EditorClassIdentifier: Assembly-CSharp::RangedAttackAbility
   abilityName: "Ira Est\xE1tica"
-  description: 
-  icon: {fileID: 0}
+  description: "Reemplaza temporalmente los ataques cuerpo a cuerpo por el lanzamiento
+    de r\xE1fagas de rayos a distancia."
+  icon: {fileID: 3800202167116691454, guid: b02828161901ce44ab7533858cdae925, type: 3}
   cooldown: 5
   duration: 5
   rangedDamage: 25

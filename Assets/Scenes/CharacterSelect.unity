@@ -553,7 +553,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -7}
+  m_AnchoredPosition: {x: 0, y: -16}
   m_SizeDelta: {x: 0, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &269903159
@@ -1017,10 +1017,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectController
   characters:
-  - {fileID: 11400000, guid: 75f3317b907895c40961f643482525e8, type: 2}
-  - {fileID: 11400000, guid: 1d634e3944c69e04c89b295c10f11d43, type: 2}
-  - {fileID: 11400000, guid: c017f55cd966ba840b62c7ebbfa0413f, type: 2}
   - {fileID: 11400000, guid: 778c5e077b96d264181ba0fe550fa02c, type: 2}
+  - {fileID: 11400000, guid: 1d634e3944c69e04c89b295c10f11d43, type: 2}
   - {fileID: 11400000, guid: a930a0d25a51c404180bfc405a2db60b, type: 2}
   gameSceneName: Game
   slotPrefab: {fileID: 4562390442198388724, guid: 0b1c556f57e80cd4cbf2a08630b77ac2, type: 3}
@@ -3425,7 +3423,7 @@ MonoBehaviour:
   m_HorizontalScrollbarVisibility: 2
   m_VerticalScrollbarVisibility: 2
   m_HorizontalScrollbarSpacing: -3
-  m_VerticalScrollbarSpacing: -3
+  m_VerticalScrollbarSpacing: 30
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []

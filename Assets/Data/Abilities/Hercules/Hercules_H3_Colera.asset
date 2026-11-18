@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Hercules_H3_Colera
   m_EditorClassIdentifier: Assembly-CSharp::HerculesFrenzyAbility
   abilityName: "C\xF3lera del Semidi\xF3s"
-  description: 
-  icon: {fileID: 0}
+  description: "Entra en un estado de furia brutal, aumentando enormemente su da\xF1o,
+    velocidad de ataque y otorgando resistencia extrema por un tiempo limitado."
+  icon: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
   cooldown: 5
   duration: 5
   extraDamage: 35

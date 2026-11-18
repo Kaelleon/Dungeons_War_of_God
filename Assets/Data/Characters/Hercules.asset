@@ -10,22 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2214c698dad4e3041a7a95d2f171fc46, type: 3}
-  m_Name: test5
+  m_Name: Hercules
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
-  characterName: test5
+  characterName: "H\xE9rcules"
   characterClass: Guerrero
   portrait: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
-  fullBody: {fileID: -1577242008496935070, guid: 6a8add139eb7f6b4e981fbc9da8410ca, type: 3}
+  fullBody: {fileID: 1789782572255099338, guid: fbc979c14663a7c4b8bc83334ab7ac9b, type: 3}
+  attackStyle: 0
   maxHealth: 120
   defensePercent: 20
   moveSpeedMultiplier: 1
   attackPoints: 85
   attackSpeedMultiplier: 1
   evasionMultiplier: 0.9
+  attackHitDelay: 0.33
   abilities:
-  - {fileID: 11400000, guid: c55e7e84e155f68438b18aae7c11fb28, type: 2}
-  - {fileID: 11400000, guid: 124cc10be42d03644aaca929a076766a, type: 2}
-  - {fileID: 11400000, guid: 88eca17896250fd4890a84d8944c6d96, type: 2}
-  gameSprite: {fileID: -1577242008496935070, guid: 6a8add139eb7f6b4e981fbc9da8410ca, type: 3}
-  animatorController: {fileID: 0}
-  godPrefab: {fileID: 0}
+  - {fileID: 11400000, guid: 800ee3037d343c94388b9cea5a560dd5, type: 2}
+  - {fileID: 11400000, guid: 7a4eed32651e21e4abba670eb575fd4b, type: 2}
+  - {fileID: 11400000, guid: 946ba57a83da73344b45a8028179e243, type: 2}
+  gameSprite: {fileID: 1789782572255099338, guid: fbc979c14663a7c4b8bc83334ab7ac9b, type: 3}
+  animatorController: {fileID: 22100000, guid: 2de8d3b985ec0304ea013a656148741f, type: 2}
