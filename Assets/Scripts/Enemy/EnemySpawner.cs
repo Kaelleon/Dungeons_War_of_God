@@ -5,8 +5,9 @@ public class EnemySpawner : MonoBehaviour
 {
     [Header("Referencias")]
     public ArcadeGameLoop gameLoop;
-    public Transform[] spawnPoints; 
-
+    public Transform[] spawnPoints;
+    [Header("Dificultad")]
+    public DifficultyScaler difficulty;
     [Header("Prefabs de Enemigos")]
     public GameObject basicPrefab;
     public GameObject hunterPrefab;
@@ -68,6 +69,7 @@ public class EnemySpawner : MonoBehaviour
             if (currentPhase == ArcadeGameLoop.GamePhase.Fase2) waitTime = 1.5f;
             else if (currentPhase == ArcadeGameLoop.GamePhase.Climax) waitTime = 1f;
 
+            if (difficulty != null) waitTime *= difficulty.SpawnIntervalMultiplier;
             yield return new WaitForSeconds(waitTime);
         }
     }
@@ -97,8 +99,11 @@ public class EnemySpawner : MonoBehaviour
             else enemyToSpawn = tankPrefab;
         }
 
-        if (enemyToSpawn != null)
-            Instantiate(enemyToSpawn, randomSpawnPoint.position, Quaternion.identity);
+        if (enemyToSpawn == null) enemyToSpawn = basicPrefab; // si falta un prefab, usa el básico
+        if (enemyToSpawn == null) return;
+
+        GameObject enemy = Instantiate(enemyToSpawn, randomSpawnPoint.position, Quaternion.identity);
+        if (difficulty != null) difficulty.Apply(enemy);
     }
 
     private void SpawnBoss()
@@ -106,6 +111,7 @@ public class EnemySpawner : MonoBehaviour
         if (spawnPoints.Length == 0 || bossPrefab == null) return;
 
         Transform randomSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
-        Instantiate(bossPrefab, randomSpawnPoint.position, Quaternion.identity);
+        GameObject boss = Instantiate(bossPrefab, randomSpawnPoint.position, Quaternion.identity);
+        if (difficulty != null) difficulty.Apply(boss);
     }
 }
