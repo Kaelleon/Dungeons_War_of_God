@@ -27,7 +27,7 @@ public class HerculesChargeAbility : AbilityLogic
 
         // 1. Bloquear control e inmunizar durante la embestida
         movement.CanMove = false;
-        if (health != null) health.IsInvulnerable = true;
+        if (health != null) health.PushInvulnerability();
 
         // 2. Determinar la dirección de carga (hacia donde se movía, o derecha por defecto)
         Vector2 dir = rb.linearVelocity.normalized;
@@ -66,7 +66,7 @@ public class HerculesChargeAbility : AbilityLogic
         }
 
         // 4. Restaurar estado normal al terminar
-        if (health != null) health.IsInvulnerable = false;
+        if (health != null) health.PopInvulnerability();
         movement.CanMove = true;
     }
 }

@@ -25,14 +25,11 @@ public class ThorSmashAbility : AbilityLogic
         {
             if (hit.CompareTag("Enemy"))
             {
-                EnemyHealth enemyHealth = hit.GetComponent<EnemyHealth>();
-                if (enemyHealth != null)
+                IDamageable target = hit.GetComponent<IDamageable>();
+                if (target != null)
                 {
-                    // 3. Calcular la dirección del empuje (desde el jugador hacia el enemigo)
                     Vector2 pushDirection = (hit.transform.position - playerTransform.position).normalized;
-
-                    // 4. Aplicar el daño y el empuje multiplicando la fuerza
-                    enemyHealth.TakeDamage(damage, pushDirection * knockbackMultiplier);
+                    target.TakeDamage(damage, pushDirection * knockbackMultiplier);
                 }
             }
         }

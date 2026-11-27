@@ -45,17 +45,18 @@ public class PlayerDash : MonoBehaviour
         lastDashTime = Time.time;
 
         movement.CanMove = false;
-        health.IsInvulnerable = true;
+        health.PushInvulnerability();
 
-        Vector2 dashDir = rb.linearVelocity.normalized;
-        if (dashDir == Vector2.zero) dashDir = Vector2.right;
+        Vector2 dashDir = movement.MoveInput.sqrMagnitude > 0.01f
+            ? movement.MoveInput.normalized
+            : movement.LastDirection;
 
         rb.linearVelocity = dashDir * (dashBaseSpeed * EvasionMultiplier);
 
         yield return new WaitForSeconds(dashDuration);
 
-        health.IsInvulnerable = false;  
-        movement.CanMove = true;
+        health.PopInvulnerability();
+        movement.CanMove = !health.IsDead; // si murió durante el dash, no recupera el control
         isDashing = false;
     }
 }

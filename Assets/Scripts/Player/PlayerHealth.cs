@@ -10,7 +10,10 @@ public class PlayerHealth : MonoBehaviour
     public int MaxHealth { get; private set; }
     public int CurrentHealth { get; private set; }
     public bool IsDead { get; private set; }
-    public bool IsInvulnerable { get; set; } //para el dash
+    private int invulnerabilityLocks;
+    public bool IsInvulnerable => invulnerabilityLocks > 0;
+    public void PushInvulnerability() => invulnerabilityLocks++;
+    public void PopInvulnerability() => invulnerabilityLocks = Mathf.Max(0, invulnerabilityLocks - 1);
 
     public event Action<int, int> OnHealthChanged; //vida actual, vida máxima
     public event Action OnDied;

@@ -11,6 +11,8 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 moveInput;
     public bool CanMove { get; set; } = true;
     public float SpeedMultiplier { get; set; } = 1f;
+    public Vector2 MoveInput => moveInput;
+    public Vector2 LastDirection { get; private set; } = Vector2.right;
 
     private void Awake()
     {
@@ -38,10 +40,12 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector2 raw = moveAction.ReadValue<Vector2>();
         moveInput = Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f);//evita que la diagonal sea mas rapida
+        if (moveInput.sqrMagnitude > 0.01f) LastDirection = moveInput.normalized;
     }
 
     private void FixedUpdate()
     {
+        if (!CanMove) return;
         rb.linearVelocity = moveInput * (moveSpeed * SpeedMultiplier);
     }
 }

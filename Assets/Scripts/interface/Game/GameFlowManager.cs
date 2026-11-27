@@ -85,6 +85,7 @@ public class GameFlowManager : MonoBehaviour
     {
         playerMovement.CanMove = enabled;
         ShooterBase.AttacksEnabled = enabled;
+        if (!enabled) playerMovement.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
     }
 
     private void Update()

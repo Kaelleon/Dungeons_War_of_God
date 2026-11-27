@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BossHealth : MonoBehaviour
+public class BossHealth : MonoBehaviour, IDamageable
 {
     [Header("Salud del Jefe")]
     public int maxHealth = 1500;

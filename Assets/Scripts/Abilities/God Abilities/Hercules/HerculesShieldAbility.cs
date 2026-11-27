@@ -17,7 +17,7 @@ public class HerculesShieldAbility : AbilityLogic
         PlayerHealth health = player.GetComponent<PlayerHealth>();
         if (health == null) yield break;
 
-        health.IsInvulnerable = true;
+        health.PushInvulnerability();
 
         GameObject visual = null;
         if (shieldVisualPrefab != null)
@@ -28,7 +28,7 @@ public class HerculesShieldAbility : AbilityLogic
 
         yield return new WaitForSeconds(duration);
 
-        health.IsInvulnerable = false;
+        health.PopInvulnerability();
         if (visual != null) Destroy(visual);
     }
 }

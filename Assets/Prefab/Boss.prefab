@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6871642153821922911}
   - component: {fileID: 1968432516335055200}
   - component: {fileID: -717011231540010270}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Boss
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aed3835fdf3bd7499872bd1283fb0a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 1500
+  maxHealth: 30
   rewardChestPrefab: {fileID: 1512694608546463104, guid: 655285d8cd3a5f7449b4d26b172c744d, type: 3}
 --- !u!61 &1968432516335055200
 BoxCollider2D:
