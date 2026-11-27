@@ -1,4 +1,4 @@
-using UnityEngine;
+ using UnityEngine;
 
 [CreateAssetMenu(fileName = "LokiClone", menuName = "Game/Abilities/Loki Clone")]
 public class LokiCloneAbility : AbilityLogic

@@ -16,7 +16,7 @@ public class LokiLineageAbility : AbilityLogic
 
     public override void Activate(Transform playerTransform)
     {
-        playerTransform.GetComponent<MonoBehaviour>().StartCoroutine(LineageRoutine(playerTransform));
+        GetRunner(playerTransform).StartCoroutine(LineageRoutine(playerTransform));
     }
 
     private IEnumerator LineageRoutine(Transform player)

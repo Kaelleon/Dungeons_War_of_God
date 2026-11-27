@@ -14,7 +14,7 @@ public class HerculesChargeAbility : AbilityLogic
 
     public override void Activate(Transform playerTransform)
     {
-        playerTransform.GetComponent<MonoBehaviour>().StartCoroutine(ChargeRoutine(playerTransform));
+        GetRunner(playerTransform).StartCoroutine(ChargeRoutine(playerTransform));
     }
 
     private IEnumerator ChargeRoutine(Transform player)

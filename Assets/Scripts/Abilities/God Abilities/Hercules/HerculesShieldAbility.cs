@@ -9,8 +9,8 @@ public class HerculesShieldAbility : AbilityLogic
 
     public override void Activate(Transform playerTransform)
     {
-        playerTransform.GetComponent<MonoBehaviour>().StartCoroutine(ShieldRoutine(playerTransform));
-    }
+        GetRunner(playerTransform).StartCoroutine(ShieldRoutine(playerTransform));
+    }       
 
     private IEnumerator ShieldRoutine(Transform player)
     {

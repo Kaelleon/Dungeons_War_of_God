@@ -18,7 +18,7 @@ public class ThorAvatarAbility : AbilityLogic
 
     public override void Activate(Transform playerTransform)
     {
-        playerTransform.GetComponent<MonoBehaviour>().StartCoroutine(AvatarRoutine(playerTransform));
+        GetRunner(playerTransform).StartCoroutine(AvatarRoutine(playerTransform));
     }
 
     private IEnumerator AvatarRoutine(Transform player)
