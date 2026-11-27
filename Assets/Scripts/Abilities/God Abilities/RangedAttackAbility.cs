@@ -11,6 +11,12 @@ public class RangedAttackAbility : AbilityLogic
     [Tooltip("Arrastra aquí el Prefab del proyectil (Bullet) que disparará (Rayo o Magia)")]
     public Bullet specialBulletPrefab;
 
+    // El cooldown nunca puede ser menor que la duración: así no se pisan dos activaciones
+    private void OnValidate()
+    {
+        if (cooldown < duration) cooldown = duration;
+    }
+
     public override void Activate(Transform playerTransform)
     {
         playerTransform.GetComponent<MonoBehaviour>().StartCoroutine(RangedModeRoutine(playerTransform));
@@ -18,25 +24,26 @@ public class RangedAttackAbility : AbilityLogic
 
     private IEnumerator RangedModeRoutine(Transform player)
     {
-        MeleeAttack melee = player.GetComponentInChildren<MeleeAttack>(true);
         ShootOnClick ranged = player.GetComponentInChildren<ShootOnClick>(true);
+        if (ranged == null) yield break;
 
-        if (melee != null || ranged == null) yield break;
-        
+        // Valores originales del disparo, para devolverlos al terminar
         Bullet originalBullet = ranged.bulletPrefab;
+        int originalDamage = ranged.AttackDamage;
 
-        melee.enabled = false;
-        ranged.enabled = true;
-
+        // Pasa a atacar a distancia
+        AttackStyleSwitcher.Apply(player, AttackStyle.Ranged);
         if (specialBulletPrefab != null) ranged.bulletPrefab = specialBulletPrefab;
         ranged.AttackDamage = rangedDamage;
 
         yield return new WaitForSeconds(duration);
 
-        ranged.enabled = false;
-        melee.enabled = true;
+        // Vuelve al estilo del personaje (CharacterData.attackStyle)
+        ranged.bulletPrefab = originalBullet;
+        ranged.AttackDamage = originalDamage;
 
-        if (originalBullet != null) ranged.bulletPrefab = originalBullet;
-
+        CharacterData character = GameSession.SelectedCharacter;
+        AttackStyle baseStyle = character != null ? character.attackStyle : AttackStyle.Melee;
+        AttackStyleSwitcher.Apply(player, baseStyle);
     }
 }

@@ -78,11 +78,7 @@ public class GameFlowManager : MonoBehaviour
         }
 
         // Cada personaje usa melee o disparo a distancia según su estilo
-        bool usesRanged = data.attackStyle == AttackStyle.Ranged;
-        if (melee != null) melee.enabled = !usesRanged;
-
-        ShootOnClick rangedShooter = playerMovement.GetComponentInChildren<ShootOnClick>(true);
-        if (rangedShooter != null) rangedShooter.enabled = usesRanged;
+        AttackStyleSwitcher.Apply(playerMovement.transform, data.attackStyle);
     }
 
     private void SetPlayerControl(bool enabled)

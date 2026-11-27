@@ -19,4 +19,4 @@ MonoBehaviour:
   cooldown: 5
   duration: 5
   rangedDamage: 25
-  specialBulletPrefab: {fileID: 0}
+  specialBulletPrefab: {fileID: 7567341414810703793, guid: b44ed1dd1fa64344b95c5fda9ddbf8fd, type: 3}
