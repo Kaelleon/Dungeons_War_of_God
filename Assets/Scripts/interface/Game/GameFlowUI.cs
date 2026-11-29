@@ -1,6 +1,8 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class GameFlowUI : MonoBehaviour
 {
@@ -19,8 +21,13 @@ public class GameFlowUI : MonoBehaviour
     [SerializeField] private GameObject newRecordLabel;
     [SerializeField] private TextMeshProUGUI statsText;
 
+    [Header("Controles (antes de la cuenta regresiva)")]
+    [SerializeField] private GameObject controlsPanel;
+    [SerializeField] private float controlsSeconds = 6f;
+    [SerializeField] private float controlsMinSeconds = 1.5f;
+
     private void Awake()
-    {
+    {   
         introGroup.gameObject.SetActive(true);
         pausePanel.SetActive(false);
         gameOverGroup.gameObject.SetActive(false);
@@ -29,6 +36,25 @@ public class GameFlowUI : MonoBehaviour
     public IEnumerator PlayIntro(CharacterData character, int seconds)
     {
         introTitleText.text = character.characterName.ToUpper() + " · " + character.characterClass.ToUpper();
+
+        if (controlsPanel != null)
+        {
+            countdownText.gameObject.SetActive(false);
+            introTitleText.gameObject.SetActive(false);
+            controlsPanel.SetActive(true);
+
+            float t = 0f;
+            while (t < controlsSeconds)
+            {
+                t += Time.unscaledDeltaTime;
+                if (t >= controlsMinSeconds && AnyInputPressed()) break;
+                yield return null;
+            }
+
+            controlsPanel.SetActive(false);
+            countdownText.gameObject.SetActive(true);
+            introTitleText.gameObject.SetActive(true);
+        }
 
         for (int i = seconds; i > 0; i--)
         {
@@ -41,6 +67,10 @@ public class GameFlowUI : MonoBehaviour
         yield return Fade(introGroup, 1f, 0f, 0.3f);
         introGroup.gameObject.SetActive(false);
     }
+
+    private static bool AnyInputPressed() =>
+    (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) ||
+    (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
 
     public void ShowPause(bool show) => pausePanel.SetActive(show); //MenuController selecciona el primer botón
 
