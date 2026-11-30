@@ -6,7 +6,9 @@ using UnityEngine.SceneManagement;
 
 public class GameFlowManager : MonoBehaviour
 {
-    public enum GameState { Countdown, Playing, Paused, GameOver }
+    public enum GameState { Countdown, Playing, Paused, ChoosingItem, GameOver }
+
+    private int savedRank = -1;
 
     [Header("Referencias")]
     [SerializeField] private ArcadeGameLoop gameLoop;
@@ -39,10 +41,10 @@ public class GameFlowManager : MonoBehaviour
 
     private IEnumerator Start()
     {
+        ui.NameSubmitted += ConfirmPlayerName;
         character = GameSession.SelectedCharacter != null ? GameSession.SelectedCharacter : fallbackCharacter;
         GameSession.SelectedCharacter = character;
         ApplyCharacterStats(character);
-
         yield return ui.PlayIntro(character, countdownSeconds);
 
         State = GameState.Playing;
@@ -126,24 +128,21 @@ public class GameFlowManager : MonoBehaviour
 
     private IEnumerator GameOverSequence()
     {
-        //guardamos primero, por si el jugador cierra el juego durante la animación
         GameResult result = gameLoop.BuildResult();
         int previousBest = HighScoreService.BestScore;
-        HighScoreService.Submit(new ScoreEntry
-        {
-            score = result.score,
-            characterName = character.characterName,
-            kills = result.kills,
-            timeSurvived = result.timeSurvived,
-            date = DateTime.Now.ToString("dd/MM/yyyy")
-        });
+        savedRank = HighScoreService.Submit(result.score); // se guarda ya, con el último nombre usado
         bool isNewRecord = result.score > previousBest;
 
-        Time.timeScale = 0.25f; //cámara lenta de muerte
+        Time.timeScale = 0.25f; // cámara lenta de muerte
         yield return new WaitForSecondsRealtime(deathSlowMoSeconds);
-        Time.timeScale = 0f;    //congela la arena detrás del menú
+        Time.timeScale = 0f;
 
-        ui.ShowGameOver(result, previousBest, isNewRecord);
+        ui.ShowGameOver(result, previousBest, isNewRecord, savedRank, HighScoreService.LastName);
+    }
+
+    public void ConfirmPlayerName(string playerName)
+    {
+        if (savedRank >= 0) HighScoreService.Rename(savedRank, playerName);
     }
 
     //botones
@@ -157,5 +156,6 @@ public class GameFlowManager : MonoBehaviour
         isLoading = true;
         Time.timeScale = 1f;
         SceneManager.LoadScene(sceneName);
+        ConfirmPlayerName(ui.CurrentNameInput);
     }
 }

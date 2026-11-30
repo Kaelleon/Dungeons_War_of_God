@@ -1,7 +1,9 @@
 using System.Collections;
+using System;                    
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class GameFlowUI : MonoBehaviour
@@ -26,11 +28,24 @@ public class GameFlowUI : MonoBehaviour
     [SerializeField] private float controlsSeconds = 6f;
     [SerializeField] private float controlsMinSeconds = 1.5f;
 
+    [Header("Nombre del récord (Game Over)")]
+    [SerializeField] private GameObject nameRoot;
+    [SerializeField] private TMP_InputField nameInput;
+    [SerializeField] private TextMeshProUGUI rankText;
+    [SerializeField] private Selectable firstButtonAfterName; 
+
+    public event Action<string> NameSubmitted;
+    public string CurrentNameInput => nameInput != null ? nameInput.text : "";
+
     private void Awake()
     {   
         introGroup.gameObject.SetActive(true);
         pausePanel.SetActive(false);
         gameOverGroup.gameObject.SetActive(false);
+        nameInput.characterLimit = HighScoreService.MaxNameLength;
+        nameInput.onEndEdit.AddListener(text => NameSubmitted?.Invoke(text));
+        nameInput.onSubmit.AddListener(_ =>
+        EventSystem.current.SetSelectedGameObject(firstButtonAfterName.gameObject));
     }
 
     public IEnumerator PlayIntro(CharacterData character, int seconds)
@@ -74,7 +89,7 @@ public class GameFlowUI : MonoBehaviour
 
     public void ShowPause(bool show) => pausePanel.SetActive(show); //MenuController selecciona el primer botón
 
-    public void ShowGameOver(GameResult r, int previousBest, bool isNewRecord)
+    public void ShowGameOver(GameResult r, int previousBest, bool isNewRecord, int rank, string lastName)
     {
         finalScoreText.text = "Puntaje:" + r.score.ToString("N0");
         bestScoreText.text = "MEJOR:" + Mathf.Max(previousBest, r.score).ToString("N0");
@@ -86,14 +101,30 @@ public class GameFlowUI : MonoBehaviour
 
         gameOverGroup.gameObject.SetActive(true);
         StartCoroutine(GameOverFadeIn());
+            
+        bool inTop = rank >= 0;
+        nameRoot.SetActive(inTop);
+        if (inTop)
+        {
+            nameInput.text = lastName;
+            rankText.text = "Puesto #" + (rank + 1);
+        }
+
+        gameOverGroup.gameObject.SetActive(true);
+        StartCoroutine(GameOverFadeIn());
     }
 
-    private IEnumerator GameOverFadeIn()
+    private IEnumerator GameOverFadeIn()        
     {
         gameOverGroup.interactable = false; //evita saltarse la pantalla machacando teclas
         yield return Fade(gameOverGroup, 0f, 1f, 0.5f);
         yield return new WaitForSecondsRealtime(0.4f);
         gameOverGroup.interactable = true;
+        if (nameRoot.activeSelf)
+        {
+            nameInput.Select();
+            nameInput.ActivateInputField();
+        }
     }
 
     //todo usa tiempo sin escala para funcionar con Time.timeScale = 0
