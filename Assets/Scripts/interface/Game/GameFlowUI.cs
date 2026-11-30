@@ -53,8 +53,7 @@ public class GameFlowUI : MonoBehaviour
         introTitleText.text = character.characterName.ToUpper() + " · " + character.characterClass.ToUpper();
 
         if (controlsPanel != null)
-        {
-            countdownText.gameObject.SetActive(false);
+        {            countdownText.gameObject.SetActive(false);
             introTitleText.gameObject.SetActive(false);
             controlsPanel.SetActive(true);
 

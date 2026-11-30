@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1683565084073283138}
   - component: {fileID: -4726130721935391572}
   - component: {fileID: 1468709116439161964}
+  - component: {fileID: -463886820788863705}
   m_Layer: 3
   m_Name: Enemy
   m_TagString: Enemy
@@ -222,3 +223,17 @@ MonoBehaviour:
   attackCooldown: 1.5
   telegraphRenderer: {fileID: 0}
   telegraphColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+--- !u!114 &-463886820788863705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2846564975877068431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d52e31aa119c4c4e8f6cb23a6316d0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySfx
+  windupClip: {fileID: 8300000, guid: 36c153a591d92bd44b59c6d39ec2e1d9, type: 3}
+  hitClip: {fileID: 8300000, guid: a942c81aad5b85b4b9723d58ae9a2989, type: 3}

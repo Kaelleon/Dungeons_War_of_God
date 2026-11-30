@@ -34,6 +34,7 @@ public class GameFlowManager : MonoBehaviour
     {
         Time.timeScale = 1f; //por si venimos de una pausa
         SetPlayerControl(false);
+        AudioListener.pause = false;
     }
 
     private void OnEnable() => playerHealth.OnDied += HandlePlayerDied;
@@ -103,6 +104,7 @@ public class GameFlowManager : MonoBehaviour
         if (State != GameState.Playing) return;
         State = GameState.Paused;
         Time.timeScale = 0f;
+        AudioListener.pause = true;
         SetPlayerControl(false);
         ui.ShowPause(true);
     }
@@ -112,6 +114,7 @@ public class GameFlowManager : MonoBehaviour
         if (State != GameState.Paused) return;
         State = GameState.Playing;
         Time.timeScale = 1f;
+        AudioListener.pause = false;
         SetPlayerControl(true);
         ui.ShowPause(false);
     }
@@ -155,6 +158,7 @@ public class GameFlowManager : MonoBehaviour
         if (isLoading) return;
         isLoading = true;
         Time.timeScale = 1f;
+        AudioListener.pause = false;
         SceneManager.LoadScene(sceneName);
         ConfirmPlayerName(ui.CurrentNameInput);
     }

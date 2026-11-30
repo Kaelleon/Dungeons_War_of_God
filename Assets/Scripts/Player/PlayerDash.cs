@@ -1,4 +1,5 @@
 using System.Collections;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,6 +20,10 @@ public class PlayerDash : MonoBehaviour
     private bool isDashing = false;
     private float lastDashTime = -10f;
 
+    public event Action OnDashStarted;
+    public float Cooldown => dashBaseCooldown / Mathf.Max(0.1f, EvasionMultiplier);
+    public float CooldownRemaining => Mathf.Max(0f, lastDashTime + Cooldown - Time.time);
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -34,8 +39,7 @@ public class PlayerDash : MonoBehaviour
         {
             float currentCooldown = dashBaseCooldown / Mathf.Max(0.1f, EvasionMultiplier);
 
-            if (!isDashing && Time.time >= lastDashTime + currentCooldown)
-                StartCoroutine(DashRoutine());
+            if (!isDashing && Time.time >= lastDashTime + Cooldown) StartCoroutine(DashRoutine());
         }
     }
 
@@ -46,6 +50,7 @@ public class PlayerDash : MonoBehaviour
 
         movement.CanMove = false;
         health.PushInvulnerability();
+        OnDashStarted?.Invoke();
 
         Vector2 dashDir = movement.MoveInput.sqrMagnitude > 0.01f
             ? movement.MoveInput.normalized

@@ -1,0 +1,5 @@
+Instrucciones
+
+los archivos deben ser MP3 u OGG
+los clips de musica dentro del inspector deben tener Load Type: Streaming, para no ocupar mucha memoria
+los clips de efectos deben tener Decompress On Load, si pesa mucho usar Compressed In Memory
