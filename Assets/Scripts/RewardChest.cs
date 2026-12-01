@@ -1,28 +1,33 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class RewardChest : MonoBehaviour
 {
+    public static readonly List<RewardChest> All = new List<RewardChest>();
+
     [Header("Recompensas")]
-    public int healAmount = 50; // Orbe de curación instantáneo[cite: 177]
+    public int healAmount = 50;
+    [SerializeField] private AudioClip openClip;
 
-    private bool isOpened = false;
+    private bool isOpened;
 
-    // Este método será llamado por el jugador al presionar 'E'
+    private void OnEnable() => All.Add(this);
+    private void OnDisable() => All.Remove(this);
+
     public void OpenChest(GameObject player)
     {
         if (isOpened) return;
+
+        // Abre el panel de 3 objetos (detiene el juego). Si no se puede ahora, el cofre se queda
+        ItemChoiceController choice = FindFirstObjectByType<ItemChoiceController>();
+        if (choice != null && !choice.Open()) return;
+
         isOpened = true;
 
-        // 1. Curar al jugador usando el script que ya tienes[cite: 247]
         PlayerHealth health = player.GetComponent<PlayerHealth>();
-        if (health != null)
-        {
-            health.Heal(healAmount);
-            Debug.Log("¡Cofre abierto! +" + healAmount + " HP");
-        }
+        if (health != null) health.Heal(healAmount);
 
-        // A futuro: Aquí abriremos la UI para elegir los objetos de Buffeo Leve de las 3 casillas[cite: 177]
-
+        AudioManager.PlaySfx(openClip);
         Destroy(gameObject);
     }
 }

@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Shield
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Escudo
-  description: "Escudo de Espartano que otorga 5 puntos de aumento a la defensa y
-    2 al da\xF1o pero reduce 2 puntos de velocidad de ataque"
+  description: 
   icon: {fileID: 0}
   maxHealthBonus: 0
   defenseBonus: 5

@@ -30,5 +30,7 @@ public class PlayerInteraction : MonoBehaviour
                 break; // Solo abre un cofre por pulsación
             }
         }
+
+        if (!ShooterBase.AttacksEnabled) return;
     }
 }

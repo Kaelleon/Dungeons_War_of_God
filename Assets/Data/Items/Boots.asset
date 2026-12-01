@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Boots
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Botas
-  description: Botas de cuero que otorga 5 puntos de aumento al movimiento y 2 a
-    la velocidad de ataque
+  description: 
   icon: {fileID: 0}
   maxHealthBonus: 0
   defenseBonus: 0

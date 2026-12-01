@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: bracelet
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Brazalete
-  description: Brazalete de plata que otorga 2 puntos de aumento a la defensa
+  description: 
   icon: {fileID: 0}
   maxHealthBonus: 0
   defenseBonus: 2

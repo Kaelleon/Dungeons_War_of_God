@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Helmet
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Casco
-  description: casco de caballero que otorga 5 puntos de aumento a la defensa pero
-    reduce 2 puntos de movimiento
+  description: 
   icon: {fileID: 0}
   maxHealthBonus: 0
   defenseBonus: 5

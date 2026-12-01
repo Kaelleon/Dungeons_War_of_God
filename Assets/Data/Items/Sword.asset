@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Sword
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Espada
-  description: Espada de acero que otorga 5 puntos de aumento al ataque y velocidad
-    de ataque
+  description: 
   icon: {fileID: 0}
   maxHealthBonus: 0
   defenseBonus: 0

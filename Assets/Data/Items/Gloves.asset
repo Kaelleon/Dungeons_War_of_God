@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Gloves
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Guantes
-  description: 'Guantes de Oso que otorga 2 puntos de aumento al ataque y velocidad
-    de ataque '
+  description: ' '
   icon: {fileID: 0}
   maxHealthBonus: 0
   defenseBonus: 0
