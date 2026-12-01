@@ -29,18 +29,14 @@ public class RangedAttackAbility : AbilityLogic
 
         // Valores originales del disparo, para devolverlos al terminar
         Bullet originalBullet = ranged.bulletPrefab;
-        int originalDamage = ranged.AttackDamage;
-
-        // Pasa a atacar a distancia
         AttackStyleSwitcher.Apply(player, AttackStyle.Ranged);
         if (specialBulletPrefab != null) ranged.bulletPrefab = specialBulletPrefab;
-        ranged.AttackDamage = rangedDamage;
+        ranged.DamageOverride = rangedDamage;
 
         yield return new WaitForSeconds(duration);
 
-        // Vuelve al estilo del personaje (CharacterData.attackStyle)
         ranged.bulletPrefab = originalBullet;
-        ranged.AttackDamage = originalDamage;
+        ranged.DamageOverride = null;
 
         CharacterData character = GameSession.SelectedCharacter;
         AttackStyle baseStyle = character != null ? character.attackStyle : AttackStyle.Melee;

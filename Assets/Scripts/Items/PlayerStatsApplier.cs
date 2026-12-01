@@ -24,7 +24,7 @@ public class PlayerStatsApplier : MonoBehaviour
         ItemBonuses b = inventory.GetBonuses();
 
         playerHealth.SetItemBonuses(b.maxHealth, b.defense);
-        playerMovement.SpeedMultiplier = character.moveSpeedMultiplier * (1f + b.moveSpeed);
+        playerMovement.BaseSpeedMultiplier = character.moveSpeedMultiplier * (1f + b.moveSpeed);
 
         PlayerDash dash = playerMovement.GetComponent<PlayerDash>();
         if (dash != null) dash.EvasionMultiplier = character.evasionMultiplier * (1f + b.evasion);
@@ -34,15 +34,14 @@ public class PlayerStatsApplier : MonoBehaviour
 
         foreach (ShooterBase shooter in playerMovement.GetComponentsInChildren<ShooterBase>(true))
         {
-            shooter.AttackSpeedMultiplier = attackSpeed;
-            shooter.AttackDamage = damage;
+            shooter.BaseAttackSpeedMultiplier = attackSpeed;
+            shooter.BaseAttackDamage = damage;
         }
-
         MeleeAttack melee = playerMovement.GetComponentInChildren<MeleeAttack>(true);
         if (melee != null)
         {
-            melee.AttackSpeedMultiplier = attackSpeed;
-            melee.AttackDamage = damage;
+            melee.BaseAttackSpeedMultiplier = attackSpeed;
+            melee.BaseAttackDamage = damage;
         }
     }
 }

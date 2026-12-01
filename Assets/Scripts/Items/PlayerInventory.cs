@@ -18,41 +18,41 @@ public class PlayerInventory : MonoBehaviour
 
     public event Action OnChanged;
 
-    // Cabe si hay slot libre o si se fusiona con uno igual del mismo nivel
+    // El objeto que ya tiene el jugador (solo hay un stack por objeto), o null
+    public ItemStack Find(ItemData data) => stacks.Find(s => s.data == data);
+
+    // Una oferta del cofre siempre es una copia base. Sirve si:
+    //  - el jugador ya tiene ese objeto y aun no esta al maximo (la copia se suma como XP), o
+    //  - es un objeto nuevo y hay slot libre
     public bool CanAdd(ItemStack offer)
     {
-        if (HasFreeSlot) return true;
-        return stacks.Exists(s => s.data == offer.data && s.tier == offer.tier && s.tier < ItemData.MaxTier);
+        ItemStack held = Find(offer.data);
+        if (held != null) return held.tier < ItemData.MaxTier;
+        return HasFreeSlot;
     }
 
     public bool Add(ItemStack offer)
     {
         if (!CanAdd(offer)) return false;
-        stacks.Add(new ItemStack { data = offer.data, tier = offer.tier });
-        MergeAll();
+
+        ItemStack held = Find(offer.data);
+        if (held == null)
+        {
+            stacks.Add(new ItemStack { data = offer.data, tier = 0, xp = 0 });
+        }
+        else
+        {
+            // Se toma como XP: nivel N necesita 2^N copias base para subir al siguiente
+            held.xp++;
+            if (held.xp >= ItemData.CopiesAtTier(held.tier))
+            {
+                held.xp = 0;
+                held.tier++;
+            }
+        }
+
         OnChanged?.Invoke();
         return true;
-    }
-
-    // Estilo 2048: dos iguales del mismo nivel -> uno del nivel siguiente (se repite en cadena)
-    private void MergeAll()
-    {
-        bool merged = true;
-        while (merged)
-        {
-            merged = false;
-            for (int i = 0; i < stacks.Count && !merged; i++)
-                for (int j = i + 1; j < stacks.Count && !merged; j++)
-                {
-                    if (stacks[i].data == stacks[j].data && stacks[i].tier == stacks[j].tier
-                        && stacks[i].tier < ItemData.MaxTier)
-                    {
-                        stacks[i].tier++;
-                        stacks.RemoveAt(j);
-                        merged = true;
-                    }
-                }
-        }
     }
 
     public ItemBonuses GetBonuses()

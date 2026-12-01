@@ -14,6 +14,7 @@ public class ArcadeGameLoop : MonoBehaviour
     public int maxCombo = 1;
     public float timeSurvived = 0f;
     public int difficultyLevel = 0; //sube con cada jefe derrotado; el Spawner puede usarlo
+    public event Action<int> OnKillRegistered; // total de bajas
 
     [Header("Estado de Partida")]
     public GamePhase currentPhase = GamePhase.Fase1;
@@ -99,6 +100,7 @@ public class ArcadeGameLoop : MonoBehaviour
             IncreaseCombo();
             killCount++; // Aumentamos el contador para saber cuándo cambiar de fase de oleadas
             totalKills++;
+            OnKillRegistered?.Invoke(totalKills);
             CheckPhaseProgression();
         }
     }

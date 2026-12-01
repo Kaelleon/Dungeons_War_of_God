@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Espada
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: -5937764268318024347, guid: 70921a2c75a6a1944b48486dfb020414, type: 3}
   maxHealthBonus: 0
   defenseBonus: 0
   moveSpeedBonus: 0
-  attackDamageBonus: 5
-  attackSpeedBonus: 5
+  attackDamageBonus: 0.05
+  attackSpeedBonus: 0.05
   evasionBonus: 0

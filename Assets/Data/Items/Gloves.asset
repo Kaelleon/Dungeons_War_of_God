@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Guantes
   description: ' '
-  icon: {fileID: 0}
+  icon: {fileID: -6628889518104667436, guid: aef2ec292877001478c88a4d9f2f25c2, type: 3}
   maxHealthBonus: 0
   defenseBonus: 0
   moveSpeedBonus: 0
-  attackDamageBonus: 2
-  attackSpeedBonus: 2
+  attackDamageBonus: 0.02
+  attackSpeedBonus: 0.02
   evasionBonus: 0

@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b64289b65a0895a48ae4162a3d429c4a, type: 3}
-  m_Name: Helmet
+  m_Name: Belt
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: Casco
+  itemName: Cinturon
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: -4924833101876592947, guid: d730fcc6a1e1efb45b82c89d66f83854, type: 3}
   maxHealthBonus: 0
-  defenseBonus: 5
-  moveSpeedBonus: -2
+  defenseBonus: 2
+  moveSpeedBonus: 0.02
   attackDamageBonus: 0
-  attackSpeedBonus: 0
+  attackSpeedBonus: 0.02
   evasionBonus: 0

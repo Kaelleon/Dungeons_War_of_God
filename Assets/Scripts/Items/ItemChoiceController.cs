@@ -38,7 +38,7 @@ public class ItemChoiceController : MonoBehaviour
         {
             bool show = i < offers.Count;
             cards[i].gameObject.SetActive(show);
-            if (show) cards[i].Bind(offers[i], frames);
+            if (show) cards[i].Bind(offers[i], frames, BuildOfferInfo(offers[i]));
         }
 
         panel.SetActive(true);
@@ -47,27 +47,18 @@ public class ItemChoiceController : MonoBehaviour
         return true;
     }
 
+    // Siempre se ofrecen copias base (nivel 0). Si el jugador ya tiene el objeto, la copia
+    // elegida se suma como XP de ese objeto; si no, ocupa un slot libre.
+    // Con inventario lleno solo salen los objetos que ya tiene y aun no estan al maximo.
     private void BuildOffers()
     {
         offers.Clear();
         List<ItemStack> candidates = new List<ItemStack>();
 
-        // Copias base: con slot libre sirven todos; con inventario lleno, solo los que se fusionan
         foreach (ItemData item in itemPool)
         {
             ItemStack offer = new ItemStack { data = item, tier = 0 };
             if (inventory.CanAdd(offer)) candidates.Add(offer);
-        }
-
-        // Inventario trabado (lleno y ninguna copia base se fusiona): ofrece copias del mismo
-        // nivel de los objetos que ya tiene, para poder subirlos de nivel
-        if (candidates.Count == 0)
-        {
-            foreach (ItemStack held in inventory.Stacks)
-            {
-                ItemStack offer = new ItemStack { data = held.data, tier = held.tier };
-                if (inventory.CanAdd(offer)) candidates.Add(offer);
-            }
         }
 
         for (int i = candidates.Count - 1; i > 0; i--) // mezclar
@@ -78,6 +69,16 @@ public class ItemChoiceController : MonoBehaviour
 
         int count = Mathf.Min(3, candidates.Count, cards.Length);
         for (int i = 0; i < count; i++) offers.Add(candidates[i]);
+    }
+
+    // Texto de la carta: que pasara si el jugador la elige
+    private string BuildOfferInfo(ItemStack offer)
+    {
+        ItemStack held = inventory.Find(offer.data);
+        if (held == null) return "Objeto nuevo";
+
+        int need = ItemData.CopiesAtTier(held.tier);
+        return "Ya lo tienes (nivel " + held.tier + "): suma 1 copia (" + (held.xp + 1) + "/" + need + " para el siguiente nivel)";
     }
 
     private void Pick(int index)

@@ -12,7 +12,8 @@ public class ItemSlotUI : MonoBehaviour, ISelectHandler, IDeselectHandler, IPoin
     [SerializeField] private TMP_Text descriptionText;  // opcional (pausa y cofre)
     [SerializeField] private GameObject highlight;      // opcional (solo cartas del cofre)
 
-    public void Bind(ItemStack stack, ItemFrameSet frames)
+    // extraInfo: si no es null reemplaza la linea de "para subir de nivel" (cartas del cofre)
+    public void Bind(ItemStack stack, ItemFrameSet frames, string extraInfo = null)
     {
         bool has = stack != null && stack.data != null;
 
@@ -33,11 +34,13 @@ public class ItemSlotUI : MonoBehaviour, ISelectHandler, IDeselectHandler, IPoin
         {
             if (!has) { descriptionText.text = ""; return; }
 
-            string upgrade = stack.tier >= ItemData.MaxTier
-                ? "Nivel máximo"
-                : "Para subir de nivel faltan " + ItemData.CopiesAtTier(stack.tier) + " copia(s) del objeto base";
+            string upgrade = extraInfo != null
+                ? extraInfo
+                : stack.tier >= ItemData.MaxTier
+                    ? "Nivel máximo"
+                    : "Para subir de nivel faltan " + (ItemData.CopiesAtTier(stack.tier) - stack.xp) + " copia(s) del objeto base";
 
-            descriptionText.text = stack.data.description + "\n" + stack.data.GetStatsText(stack.tier) + "\n" + upgrade;
+            descriptionText.text = stack.data.description + stack.data.GetStatsText(stack.tier) + "\n" + upgrade;
         }
     }
 

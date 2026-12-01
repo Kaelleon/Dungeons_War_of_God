@@ -10,9 +10,11 @@ public class PlayerMovement : MonoBehaviour
     private InputAction moveAction;
     private Vector2 moveInput;
     public bool CanMove { get; set; } = true;
-    public float SpeedMultiplier { get; set; } = 1f;
+    public float SpeedMultiplier => Mathf.Max(0.1f, BaseSpeedMultiplier + BuffSpeedBonus);
     public Vector2 MoveInput => moveInput;
     public Vector2 LastDirection { get; private set; } = Vector2.right;
+    public float BaseSpeedMultiplier { get; set; } = 1f;  // personaje + objetos
+    public float BuffSpeedBonus { get; set; } = 0f;       // habilidades temporales
 
     private void Awake()
     {

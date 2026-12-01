@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Brazalete
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: -7181423687368290405, guid: 79ef0f3507bf84140b3a8f07074f2284, type: 3}
   maxHealthBonus: 0
   defenseBonus: 2
   moveSpeedBonus: 0

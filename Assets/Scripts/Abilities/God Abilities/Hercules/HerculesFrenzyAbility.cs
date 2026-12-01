@@ -20,14 +20,14 @@ public class HerculesFrenzyAbility : AbilityLogic
         MeleeAttack melee = player.GetComponentInChildren<MeleeAttack>(true);
         if (melee == null) yield break;
 
-        melee.AttackDamage += extraDamage;
-        melee.AttackSpeedMultiplier += attackSpeedBoost;
+        melee.BuffAttackDamage += extraDamage;
+        melee.BuffAttackSpeedMultiplier += attackSpeedBoost;
 
         // Efecto de cámara o color rojo aquí si lo deseas
 
         yield return new WaitForSeconds(duration);
 
-        melee.AttackDamage -= extraDamage;
-        melee.AttackSpeedMultiplier -= attackSpeedBoost;
+        melee.BuffAttackDamage -= extraDamage;
+        melee.BuffAttackSpeedMultiplier -= attackSpeedBoost;
     }
 }

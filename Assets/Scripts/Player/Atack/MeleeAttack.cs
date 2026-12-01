@@ -18,8 +18,12 @@ public class MeleeAttack : MonoBehaviour
     [SerializeField] private Transform slashVisual;                    // objeto que se muestra un instante al atacar
     [SerializeField] private float slashDuration = 0.12f;
 
-    public float AttackSpeedMultiplier { get; set; } = 1f;
-    public int AttackDamage { get; set; } = 10;
+    public float BaseAttackSpeedMultiplier { get; set; } = 1f;
+    public float BuffAttackSpeedMultiplier { get; set; } = 0f;
+    public float AttackSpeedMultiplier => Mathf.Max(0.1f, BaseAttackSpeedMultiplier + BuffAttackSpeedMultiplier);
+    public int BaseAttackDamage { get; set; } = 10;
+    public int BuffAttackDamage { get; set; } = 0;
+    public int AttackDamage => Mathf.Max(1, BaseAttackDamage + BuffAttackDamage);
 
     // Ganchos para conectar animación y sonido más adelante
     public event Action<Vector2> OnAttackStarted;   // dirección del golpe

@@ -45,21 +45,21 @@ public class ThorAvatarAbility : AbilityLogic
         PlayerMovement move = player.GetComponent<PlayerMovement>();
         MeleeAttack melee = player.GetComponentInChildren<MeleeAttack>(true);
 
-        if (move != null) move.SpeedMultiplier += speedMultiplierBoost;
+        if (move != null) move.BuffSpeedBonus += speedMultiplierBoost;
         if (melee != null)
         {
-            melee.AttackSpeedMultiplier += attackSpeedBoost;
-            melee.AttackDamage += extraDamage;
+            melee.BuffAttackSpeedMultiplier += attackSpeedBoost;
+            melee.BuffAttackDamage += extraDamage;
         }
 
         yield return new WaitForSeconds(duration);
 
         // 3. Revertir los Boosts
-        if (move != null) move.SpeedMultiplier -= speedMultiplierBoost;
+        if (move != null) move.BuffSpeedBonus -= speedMultiplierBoost;
         if (melee != null)
         {
-            melee.AttackSpeedMultiplier -= attackSpeedBoost;
-            melee.AttackDamage -= extraDamage;
+            melee.BuffAttackSpeedMultiplier -= attackSpeedBoost;
+            melee.BuffAttackDamage -= extraDamage;
         }
     }
 }

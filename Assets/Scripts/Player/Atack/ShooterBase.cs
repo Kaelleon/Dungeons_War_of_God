@@ -10,9 +10,15 @@ public abstract class ShooterBase : MonoBehaviour
 
     private float nextFireTime;
 
-    public static bool AttacksEnabled = true;  
-    public float AttackSpeedMultiplier { get; set; } = 1f;
-    public int AttackDamage { get; set; } = 10;
+    public static bool AttacksEnabled = true;
+    public int BaseAttackDamage { get; set; } = 10;
+    public int BuffAttackDamage { get; set; } = 0;
+    public int? DamageOverride { get; set; } = null;   // lo usa RangedAttackAbility
+    public int AttackDamage => DamageOverride ?? Mathf.Max(1, BaseAttackDamage + BuffAttackDamage);
+
+    public float BaseAttackSpeedMultiplier { get; set; } = 1f;
+    public float BuffAttackSpeedMultiplier { get; set; } = 0f;
+    public float AttackSpeedMultiplier => Mathf.Max(0.1f, BaseAttackSpeedMultiplier + BuffAttackSpeedMultiplier);
 
     protected bool CanShoot => AttacksEnabled && Time.time >= nextFireTime;
 

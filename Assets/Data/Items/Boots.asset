@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Botas
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: -7592161332294852969, guid: 964591be4a2f996429791f7af3a6d762, type: 3}
   maxHealthBonus: 0
   defenseBonus: 0
-  moveSpeedBonus: 5
+  moveSpeedBonus: 0.05
   attackDamageBonus: 0
-  attackSpeedBonus: 2
+  attackSpeedBonus: 0.02
   evasionBonus: 0

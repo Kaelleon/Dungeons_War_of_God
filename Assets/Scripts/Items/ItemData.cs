@@ -40,4 +40,5 @@ public class ItemStack
 {
     public ItemData data;
     public int tier;
+    public int xp;   // copias base acumuladas hacia el siguiente nivel
 }

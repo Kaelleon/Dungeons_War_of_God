@@ -40,13 +40,13 @@ public class LokiLineageAbility : AbilityLogic
         PlayerMovement move = player.GetComponent<PlayerMovement>();
         MeleeAttack melee = player.GetComponentInChildren<MeleeAttack>(true);
 
-        if (move != null) move.SpeedMultiplier += speedBoost;
-        if (melee != null) melee.AttackDamage += poisonExtraDamage;
+        if (move != null) move.BuffSpeedBonus += speedBoost;
+        if (melee != null) melee.BuffAttackDamage += poisonExtraDamage;
 
         yield return new WaitForSeconds(buffDuration);
 
         // 3. Quitar el veneno
-        if (move != null) move.SpeedMultiplier -= speedBoost;
-        if (melee != null) melee.AttackDamage -= poisonExtraDamage;
+        if (move != null) move.BuffSpeedBonus -= speedBoost;
+        if (melee != null) melee.BuffAttackDamage -= poisonExtraDamage;
     }
 }
