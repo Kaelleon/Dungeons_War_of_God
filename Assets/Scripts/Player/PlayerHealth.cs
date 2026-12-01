@@ -21,12 +21,28 @@ public class PlayerHealth : MonoBehaviour
     private float defensePercent;
     private float invulnerableUntil;
 
+    private int baseMaxHealth;
+    private float baseDefense;  
+
     public void Initialize(CharacterData data)
     {
+        baseMaxHealth = data.maxHealth;
+        baseDefense = data.defensePercent;
         MaxHealth = data.maxHealth;
         CurrentHealth = MaxHealth;
         defensePercent = data.defensePercent;
         IsDead = false;
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+    }
+
+    public void SetItemBonuses(int healthBonus, float defenseBonus)
+    {
+        int newMax = baseMaxHealth + healthBonus;
+        int gained = newMax - MaxHealth;
+        MaxHealth = newMax;
+        if (gained > 0) CurrentHealth += gained; // subir la vida máxima también cura esa cantidad
+        CurrentHealth = Mathf.Min(CurrentHealth, MaxHealth);
+        defensePercent = Mathf.Min(80f, baseDefense + defenseBonus);
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 
@@ -54,12 +70,6 @@ public class PlayerHealth : MonoBehaviour
         CurrentHealth = Mathf.Min(MaxHealth, CurrentHealth + amount);
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
-
-    // Temporal: daño por contacto hasta que los enemigos tengan su propio script
-    //private void OnCollisionStay2D(Collision2D other)
-    //{
-      //  if (other.collider.CompareTag("Enemy")) TakeDamage(10);
-    //}
 
 #if UNITY_EDITOR
     private void Update()

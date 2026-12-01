@@ -8,6 +8,7 @@ public class GameFlowManager : MonoBehaviour
 {
     public enum GameState { Countdown, Playing, Paused, ChoosingItem, GameOver }
 
+    [SerializeField] private PlayerStatsApplier statsApplier;
     private int savedRank = -1;
 
     [Header("Referencias")]
@@ -15,7 +16,7 @@ public class GameFlowManager : MonoBehaviour
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private GameFlowUI ui;
-    [SerializeField] private CharacterData fallbackCharacter; //para probar la escena Game (ej: Thor.asset)
+    [SerializeField] private CharacterData fallbackCharacter; 
 
     [Header("Configuración")]
     [SerializeField] private int countdownSeconds = 3;
@@ -58,29 +59,11 @@ public class GameFlowManager : MonoBehaviour
         playerVisuals.Apply(data);
         playerAbilities.Setup(data);
         playerHealth.Initialize(data);
+        statsApplier.Setup(data); // velocidad, evasión, daño y vel. de ataque (personaje + objetos)
 
-        playerMovement.SpeedMultiplier = data.moveSpeedMultiplier;
-
-        PlayerDash dash = playerMovement.GetComponent<PlayerDash>();
-        if (dash != null) dash.EvasionMultiplier = data.evasionMultiplier;
-
-        foreach (ShooterBase shooter in playerMovement.GetComponentsInChildren<ShooterBase>(true))
-        {
-            shooter.AttackSpeedMultiplier = data.attackSpeedMultiplier;
-            shooter.AttackDamage = data.attackPoints;
-        }
-        //attackPoints (daño de Bullet) y evasionMultiplier (dash) se conectan cuando existan esos sistemas
-
-        // El ataque cuerpo a cuerpo recibe daño y velocidad del personaje
         MeleeAttack melee = playerMovement.GetComponentInChildren<MeleeAttack>(true);
-        if (melee != null)
-        {
-            melee.HitDelay = data.attackHitDelay;
-            melee.AttackSpeedMultiplier = data.attackSpeedMultiplier;
-            melee.AttackDamage = data.attackPoints;
-        }
+        if (melee != null) melee.HitDelay = data.attackHitDelay;
 
-        // Cada personaje usa melee o disparo a distancia según su estilo
         AttackStyleSwitcher.Apply(playerMovement.transform, data.attackStyle);
     }
 
@@ -97,6 +80,22 @@ public class GameFlowManager : MonoBehaviour
 
         if (State == GameState.Playing) Pause();
         else if (State == GameState.Paused) Resume();
+    }
+
+    public void BeginItemChoice()
+    {
+        if (State != GameState.Playing) return;
+        State = GameState.ChoosingItem;
+        Time.timeScale = 0f;
+        SetPlayerControl(false);
+    }
+
+    public void EndItemChoice()
+    {
+        if (State != GameState.ChoosingItem) return;
+        State = GameState.Playing;
+        Time.timeScale = 1f;
+        SetPlayerControl(true);
     }
 
     public void Pause()

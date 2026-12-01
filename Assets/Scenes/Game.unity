@@ -2744,6 +2744,8 @@ GameObject:
   - component: {fileID: 644047109}
   - component: {fileID: 644047110}
   - component: {fileID: 644047111}
+  - component: {fileID: 644047113}
+  - component: {fileID: 644047112}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -3082,6 +3084,33 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+--- !u!114 &644047112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 644047094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e7089ce84e24d4886388e529fc2570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsApplier
+  inventory: {fileID: 644047113}
+  playerHealth: {fileID: 644047103}
+  playerMovement: {fileID: 644047100}
+--- !u!114 &644047113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 644047094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de68121439835c949bacfc50992d04b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
 --- !u!1 &646268071
 GameObject:
   m_ObjectHideFlags: 0
@@ -5425,6 +5454,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1d5809890b4b184a94a478a5143d08b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameFlowManager
+  statsApplier: {fileID: 644047112}
   gameLoop: {fileID: 1045689836}
   playerHealth: {fileID: 644047103}
   playerMovement: {fileID: 644047100}
