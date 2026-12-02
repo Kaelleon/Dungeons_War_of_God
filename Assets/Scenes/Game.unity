@@ -3649,9 +3649,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1ea034124777d74faa277db3b72392c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDash
-  dashBaseSpeed: 15
-  dashDuration: 0.2
+  dashBaseSpeed: 25
+  dashDuration: 0.4
   dashBaseCooldown: 2
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  collisionGraceAfterDash: 0.15
 --- !u!114 &644047105
 MonoBehaviour:
   m_ObjectHideFlags: 0
