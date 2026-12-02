@@ -10,6 +10,10 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public float stunDuration = 0.2f;
     public float knockbackForce = 5f;
 
+    [Header("Sonido (opcional)")]
+    [SerializeField] private AudioClip hitClip;
+    [SerializeField] private AudioClip deathClip;
+
     private int currentHealth;
     private ArcadeGameLoop gameLoop;
     private EnemyAI ai;
@@ -26,16 +30,19 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (ai != null && ai.currentState == EnemyAI.EnemyState.Spawning) return;
 
         currentHealth -= damageAmount;
+        DamagePopup.Spawn(transform.position + Vector3.up * 0.8f, damageAmount);
 
         if (currentHealth <= 0) Die();
         else
         {
-            if (ai != null) ai.ApplyStun(stunDuration,hitDirection * knockbackForce);
+            AudioManager.PlaySfx(hitClip, 0.6f);
+            if (ai != null) ai.ApplyStun(stunDuration, hitDirection * knockbackForce);
         }
     }
 
     public void Die()
     {
+        AudioManager.PlaySfx(deathClip, 0.7f);
         if (gameLoop != null) gameLoop.RegisterKill(isBoss);
         Destroy(gameObject);
     }

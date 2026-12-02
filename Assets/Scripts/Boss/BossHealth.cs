@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class BossHealth : MonoBehaviour, IDamageable
@@ -6,7 +7,16 @@ public class BossHealth : MonoBehaviour, IDamageable
     public int maxHealth = 1500;
 
     [Header("Recompensas")]
-    public GameObject rewardChestPrefab; // El cofre que aparecerá al morir
+    public GameObject rewardChestPrefab;
+
+    [Header("Sonido (opcional)")]
+    [SerializeField] private AudioClip hitClip;
+    [SerializeField] private AudioClip deathClip;
+
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
+    public event Action<int, int> OnHealthChanged;
+    public event Action OnDied;
 
     private int currentHealth;
     private ArcadeGameLoop gameLoop;
@@ -19,30 +29,25 @@ public class BossHealth : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damageAmount, Vector2 hitDirection)
     {
+        // sin stun ni empuje, para darle peso al jefe
         currentHealth -= damageAmount;
+        DamagePopup.Spawn(transform.position + Vector3.up * 1.2f, damageAmount);
+        OnHealthChanged?.Invoke(Mathf.Max(0, currentHealth), maxHealth);
 
-        // A diferencia de EnemyHealth, omitimos el Stun y el empuje para darle peso al Jefe
-
-        if (currentHealth <= 0)
-        {
-            Die();
-        }
+        if (currentHealth <= 0) Die();
+        else AudioManager.PlaySfx(hitClip, 0.6f);
     }
 
     private void Die()
     {
-        // 1. Instanciar el cofre de recompensa en la posición exacta donde murió el Jefe[cite: 184]
+        OnDied?.Invoke();
+        AudioManager.PlaySfx(deathClip);
+        HitStop.Request(0.15f);
+
         if (rewardChestPrefab != null)
-        {
             Instantiate(rewardChestPrefab, transform.position, Quaternion.identity);
-        }
 
-        // 2. Avisar al GameLoop (pasando 'true' para indicar que es un Jefe y sumar 5000 puntos)[cite: 237]
-        if (gameLoop != null)
-        {
-            gameLoop.RegisterKill(true);
-        }
-
+        if (gameLoop != null) gameLoop.RegisterKill(true);
         Destroy(gameObject);
     }
 }
