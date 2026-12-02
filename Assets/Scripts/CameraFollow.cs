@@ -14,6 +14,13 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private bool useManualBounds;     // solo si no usas arenaBounds
     [SerializeField] private float manualMinX, manualMaxX, manualMinY, manualMaxY;
 
+    [Header("Zoom")]
+    [SerializeField] private float zoomedOutExtra = 2.5f;
+    [SerializeField] private float zoomSpeed = 1.5f;
+
+    private float baseSize;
+    private float targetSize;
+
     private Camera cam;
     private Vector3 velocity;
     private bool boundsReady;
@@ -22,7 +29,11 @@ public class CameraFollow : MonoBehaviour
     private void Awake()
     {
         cam = GetComponent<Camera>();
+        baseSize = cam.orthographicSize;
+        targetSize = baseSize;
     }
+
+    public void SetZoomedOut(bool value) => targetSize = value ? baseSize + zoomedOutExtra : baseSize;
 
     private void Start()
     {
@@ -57,6 +68,8 @@ public class CameraFollow : MonoBehaviour
 
     private void LateUpdate()
     {
+        cam.orthographicSize = Mathf.MoveTowards(cam.orthographicSize, targetSize, zoomSpeed * Time.deltaTime);
+
         if (target == null) return;
 
         Vector3 desired = new Vector3(target.position.x, target.position.y, transform.position.z);

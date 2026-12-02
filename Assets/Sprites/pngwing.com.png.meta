@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b38665e0304562249813446856b9724c
+guid: cf248ff2fa521da43a3749341f592bf5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6241732257730216936
-    second: "Arco_Blanco_PNG__dibujos__Arco_Blanco_PNG__dibujos__Blanco__Rect\xE1ngulo_PNG_y_PSD_para_Descargar_Gratis___Pngtree-removebg-preview_0"
+      213: 8832167503239892954
+    second: pngwing.com_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "Arco_Blanco_PNG__dibujos__Arco_Blanco_PNG__dibujos__Blanco__Rect\xE1ngulo_PNG_y_PSD_para_Descargar_Gratis___Pngtree-removebg-preview_0"
+      name: pngwing.com_0
       rect:
         serializedVersion: 2
-        x: 36
-        y: 137
-        width: 288
-        height: 85
+        x: 25
+        y: 45
+        width: 597
+        height: 500
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 81cb4eae499e069a0800000000000000
-      internalID: -6241732257730216936
+      spriteID: adfcc53ac89229a70800000000000000
+      internalID: 8832167503239892954
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 96a855a9a58f7294e9447bc90830dbb7
     internalID: 0
     vertices: []
     indices: 
@@ -133,9 +133,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":647.0,"y":549.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      "Arco_Blanco_PNG__dibujos__Arco_Blanco_PNG__dibujos__Blanco__Rect\xE1ngulo_PNG_y_PSD_para_Descargar_Gratis___Pngtree-removebg-preview_0": -6241732257730216936
+      pngwing.com_0: 8832167503239892954
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
