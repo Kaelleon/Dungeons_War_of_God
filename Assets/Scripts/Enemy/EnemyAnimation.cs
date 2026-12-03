@@ -8,6 +8,7 @@ public class EnemyAnimation : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private EnemyMeleeAttack meleeAttack;
+    [SerializeField] private EnemyRangedAttack rangedAttack;
 
     [Header("Orientación")]
     [SerializeField] private bool spriteFacesRight = true;
@@ -26,16 +27,20 @@ public class EnemyAnimation : MonoBehaviour
         if (animator == null) animator = GetComponentInChildren<Animator>();
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (meleeAttack == null) meleeAttack = GetComponent<EnemyMeleeAttack>();
+        if (rangedAttack == null) rangedAttack = GetComponent<EnemyRangedAttack>();
+
     }
 
     private void OnEnable()
     {
         if (meleeAttack != null) meleeAttack.OnAttackStarted += HandleAttackStarted;
+        if (rangedAttack != null) rangedAttack.OnAttackStarted += HandleAttackStarted;
     }
 
     private void OnDisable()
     {
         if (meleeAttack != null) meleeAttack.OnAttackStarted -= HandleAttackStarted;
+        if (rangedAttack != null) rangedAttack.OnAttackStarted -= HandleAttackStarted;
     }
 
     private void Start()

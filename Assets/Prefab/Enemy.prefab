@@ -87,7 +87,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3960583218782913857, guid: 0990b4cda79536e48b131f719d0d3994, type: 3}
+  m_Sprite: {fileID: 5606295403484620299, guid: 0d0b91afab610c548b7c96c1296c3a60, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -140,6 +140,9 @@ MonoBehaviour:
   moveSpeed: 3
   damage: 10
   spawnDelay: 0.5
+  keepDistance: 0
+  preferredRange: 8
+  retreatRange: 5
   target: {fileID: 0}
 --- !u!114 &1683565084073283138
 MonoBehaviour:
@@ -157,6 +160,8 @@ MonoBehaviour:
   isBoss: 0
   stunDuration: 0.2
   knockbackForce: 5
+  hitClip: {fileID: 0}
+  deathClip: {fileID: 0}
 --- !u!61 &-4726130721935391572
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -191,17 +196,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0062939525, y: 0.0026973486}
+  m_Offset: {x: 0.09363425, y: -0.020553827}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.9583333, y: 0.5833333}
+    oldSize: {x: 0.9791667, y: 0.6875}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.9457454, y: 0.55636}
+  m_Size: {x: 0.7599256, y: 0.64639235}
   m_EdgeRadius: 0
 --- !u!114 &1468709116439161964
 MonoBehaviour:

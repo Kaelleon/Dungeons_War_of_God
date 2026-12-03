@@ -4,18 +4,23 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyAI : MonoBehaviour
 {
-    public enum EnemyState { Spawning, Chasing, Stunned, Attacking }
+    public enum EnemyState { Spawning, Chasing, Stunned, Attacking, Lunging }
 
     [Header("Estado Actual")]
     public EnemyState currentState = EnemyState.Spawning;
 
     [Header("Estadísticas")]
     public float moveSpeed = 3f;
-    public int damage = 10;          // daño de cada ataque (lo usa EnemyMeleeAttack)
+    public int damage = 10;          // daño de cada ataque (lo usan los scripts de ataque)
     public float spawnDelay = 0.5f;
 
+    [Header("Mantener distancia (francotirador)")]
+    public bool keepDistance = false;
+    public float preferredRange = 8f;  // se detiene a esta distancia
+    public float retreatRange = 5f;    // si el jugador se acerca más que esto, retrocede
+
     [HideInInspector] public Transform target;
-    private Rigidbody2D rb;
+    protected Rigidbody2D rb;
 
     private void Awake()
     {
@@ -44,17 +49,29 @@ public class EnemyAI : MonoBehaviour
     {
         if (target == null) return;
 
+        // En Lunging no se toca la velocidad: la controla EnemyLunge
         if (currentState == EnemyState.Chasing) MoveTowardsTarget();
         else if (currentState == EnemyState.Attacking) rb.linearVelocity = Vector2.zero; // se planta mientras ataca
     }
 
     protected virtual void MoveTowardsTarget()
     {
-        Vector2 direction = (target.position - transform.position).normalized;
+        Vector2 toTarget = target.position - transform.position;
+        float distance = toTarget.magnitude;
+        Vector2 direction = distance > 0.0001f ? toTarget / distance : Vector2.zero;
+
+        if (keepDistance)
+        {
+            if (distance < retreatRange) rb.linearVelocity = -direction * moveSpeed;
+            else if (distance > preferredRange) rb.linearVelocity = direction * moveSpeed;
+            else rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         rb.linearVelocity = direction * moveSpeed;
     }
 
-    // Lo llama EnemyMeleeAttack
+    // Lo llaman los scripts de ataque
     public void BeginAttack()
     {
         currentState = EnemyState.Attacking;

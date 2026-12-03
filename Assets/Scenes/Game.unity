@@ -1943,9 +1943,9 @@ MonoBehaviour:
   - {fileID: 1212367968}
   difficulty: {fileID: 960359515}
   basicPrefab: {fileID: 2846564975877068431, guid: 2c7b4f6c1c23f0748a5b1c0cf7097144, type: 3}
-  hunterPrefab: {fileID: 2846564975877068431, guid: 2c7b4f6c1c23f0748a5b1c0cf7097144, type: 3}
-  shooterPrefab: {fileID: 2846564975877068431, guid: 2c7b4f6c1c23f0748a5b1c0cf7097144, type: 3}
-  tankPrefab: {fileID: 2846564975877068431, guid: 2c7b4f6c1c23f0748a5b1c0cf7097144, type: 3}
+  hunterPrefab: {fileID: 2846564975877068431, guid: 2369f3c855094764582923bd13fb398a, type: 3}
+  shooterPrefab: {fileID: 2846564975877068431, guid: e2ad6d6c84ebd2c4f9d168dc1db6807d, type: 3}
+  tankPrefab: {fileID: 2846564975877068431, guid: 5d372dac0ff81fa44ac144fc3b32fc67, type: 3}
   bossPrefab: {fileID: 314201959203683779, guid: 397fa54001433f6468a2e7da72325026, type: 3}
 --- !u!4 &401194122
 Transform:
