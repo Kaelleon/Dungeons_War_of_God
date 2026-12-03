@@ -99,6 +99,7 @@ public class MeleeAttack : MonoBehaviour
             if (enemyHealth != null)
             {
                 enemyHealth.TakeDamage(AttackDamage, knockbackDir);
+                ItemEffects.OnPlayerHit(enemy);
                 enemiesHit++;
                 continue;
             }
@@ -107,6 +108,7 @@ public class MeleeAttack : MonoBehaviour
             if (boss != null)
             {
                 boss.TakeDamage(AttackDamage, knockbackDir);
+                ItemEffects.OnPlayerHit(enemy);
                 enemiesHit++;
             }
         }

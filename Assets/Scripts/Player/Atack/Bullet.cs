@@ -52,6 +52,7 @@ public class Bullet : MonoBehaviour
                 }
             }
 
+            ItemEffects.OnPlayerHit(other.gameObject);
             Destroy(gameObject);
         }
     }

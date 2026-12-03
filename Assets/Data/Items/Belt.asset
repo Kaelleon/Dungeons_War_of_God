@@ -15,9 +15,14 @@ MonoBehaviour:
   itemName: Cinturon
   description: 
   icon: {fileID: -4924833101876592947, guid: d730fcc6a1e1efb45b82c89d66f83854, type: 3}
+  cardBackground: {fileID: -4457850898058260020, guid: 29ebe6b16f77d5c46890d3ac0b3afb7d, type: 3}
   maxHealthBonus: 0
   defenseBonus: 2
   moveSpeedBonus: 0.02
   attackDamageBonus: 0
   attackSpeedBonus: 0.02
   evasionBonus: 0
+  effect: 0
+  effectChance: 0.25
+  effectDuration: 3
+  effectPower: 5

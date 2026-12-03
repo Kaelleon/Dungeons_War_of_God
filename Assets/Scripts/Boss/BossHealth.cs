@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class BossHealth : MonoBehaviour, IDamageable
+public class BossHealth : MonoBehaviour, IDamageable, IEffectDamageable
 {
     [Header("Salud del Jefe")]
     public int maxHealth = 1500;
@@ -29,6 +29,7 @@ public class BossHealth : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damageAmount, Vector2 hitDirection)
     {
+        if (currentHealth <= 0) return;
         // sin stun ni empuje, para darle peso al jefe
         currentHealth -= damageAmount;
         DamagePopup.Spawn(transform.position + Vector3.up * 1.2f, damageAmount);
@@ -36,6 +37,17 @@ public class BossHealth : MonoBehaviour, IDamageable
 
         if (currentHealth <= 0) Die();
         else AudioManager.PlaySfx(hitClip, 0.6f);
+    }
+
+    public void TakeEffectDamage(int amount, Color popupColor)
+    {
+        if (currentHealth <= 0) return;
+
+        currentHealth -= amount;
+        DamagePopup.Spawn(transform.position + Vector3.up * 1.2f, amount, popupColor);
+        OnHealthChanged?.Invoke(Mathf.Max(0, currentHealth), maxHealth);
+
+        if (currentHealth <= 0) Die();
     }
 
     private void Die()

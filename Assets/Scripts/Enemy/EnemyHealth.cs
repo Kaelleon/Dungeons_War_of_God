@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyHealth : MonoBehaviour, IDamageable
+public class EnemyHealth : MonoBehaviour, IDamageable, IEffectDamageable
 {
     [Header("Salud")]
     public int maxHealth = 30;
@@ -27,6 +27,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damageAmount, Vector2 hitDirection)
     {
+        if (currentHealth <= 0) return;
         if (ai != null && ai.currentState == EnemyAI.EnemyState.Spawning) return;
 
         currentHealth -= damageAmount;
@@ -38,6 +39,17 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             AudioManager.PlaySfx(hitClip, 0.6f);
             if (ai != null) ai.ApplyStun(stunDuration, hitDirection * knockbackForce);
         }
+    }
+
+    public void TakeEffectDamage(int amount, Color popupColor)
+    {
+        if (currentHealth <= 0) return;
+        if (ai != null && ai.currentState == EnemyAI.EnemyState.Spawning) return;
+
+        currentHealth -= amount;
+        DamagePopup.Spawn(transform.position + Vector3.up * 0.8f, amount, popupColor);
+
+        if (currentHealth <= 0) Die(); // sin aturdimiento ni empuje
     }
 
     public void Die()

@@ -15,9 +15,14 @@ MonoBehaviour:
   itemName: Guantes
   description: ' '
   icon: {fileID: -6628889518104667436, guid: aef2ec292877001478c88a4d9f2f25c2, type: 3}
+  cardBackground: {fileID: -4457850898058260020, guid: 29ebe6b16f77d5c46890d3ac0b3afb7d, type: 3}
   maxHealthBonus: 0
   defenseBonus: 0
   moveSpeedBonus: 0
   attackDamageBonus: 0.02
   attackSpeedBonus: 0.02
   evasionBonus: 0
+  effect: 0
+  effectChance: 0.25
+  effectDuration: 3
+  effectPower: 5

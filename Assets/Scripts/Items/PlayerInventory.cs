@@ -10,6 +10,10 @@ public struct ItemBonuses
 
 public class PlayerInventory : MonoBehaviour
 {
+    public static PlayerInventory Instance { get; private set; }
+
+    private void Awake() => Instance = this;
+    private void OnDestroy() { if (Instance == this) Instance = null; }
     public const int MaxSlots = 3;
 
     private readonly List<ItemStack> stacks = new List<ItemStack>();

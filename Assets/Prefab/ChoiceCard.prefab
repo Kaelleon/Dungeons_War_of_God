@@ -73,7 +73,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4457850898058260020, guid: 29ebe6b16f77d5c46890d3ac0b3afb7d, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -97,6 +97,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlotUI
   icon: {fileID: 7865638242965510133}
   frame: {fileID: 7120956106663544366}
+  cardBackground: {fileID: 7756933104027048713}
   nameText: {fileID: 5996502628796572292}
   levelText: {fileID: 7381627564983946262}
   descriptionText: {fileID: 5329694045024761607}
