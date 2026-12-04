@@ -1856,7 +1856,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 875fc5d2f1e8aa8429e8c347aa33c10a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneMusic
-  clip: {fileID: 8300000, guid: 2309c3386d9692847a65d04e472d9482, type: 3}
+  clip: {fileID: 8300000, guid: 954d32df8e31a39438c610c7a5eefbef, type: 3}
 --- !u!4 &1461037514
 Transform:
   m_ObjectHideFlags: 0

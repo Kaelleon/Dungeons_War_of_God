@@ -2886,10 +2886,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicDirector
   gameLoop: {fileID: 1045689836}
-  phase1Music: {fileID: 8300000, guid: c11abb333cd809c4786f14e9a993430f, type: 3}
+  phase1Music: {fileID: 8300000, guid: 072f2cae59044724cb4f4043ddcd05f5, type: 3}
   phase2Music: {fileID: 8300000, guid: 94b8898da5531b34fb5f05614fd9bde8, type: 3}
   climaxMusic: {fileID: 8300000, guid: 4b36a434b24107b438fc48bb31b83e45, type: 3}
-  bossMusic: {fileID: 8300000, guid: 5e4bfc5a29426614c872d5f920382ae8, type: 3}
+  bossMusic: {fileID: 8300000, guid: d9b7eef7900f59e4594e39df5f1fed9c, type: 3}
 --- !u!4 &557632405
 Transform:
   m_ObjectHideFlags: 0
