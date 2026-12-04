@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Lobo_Controller
+  m_Controller: {fileID: 9100000, guid: be6ab07bbbc1a0c4188cdf6173c6fa8e, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 8eda9f5ac232dfb48ac8c8467823d295, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 7d6de3e96262d0c42bc95a9074ab577e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 826cf63523420264d9d0e44d8661b4ac, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9e3579f3ae15460489be4ee409e1f606, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 81d00ce2d0a73df46b4bb9a0d21d4a40, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: abe7d1186d5b881478a434b9f8e15018, type: 2}

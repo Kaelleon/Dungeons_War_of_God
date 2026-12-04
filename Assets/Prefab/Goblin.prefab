@@ -17,6 +17,8 @@ GameObject:
   - component: {fileID: 1468709116439161964}
   - component: {fileID: -463886820788863705}
   - component: {fileID: 9141500180160816473}
+  - component: {fileID: -6315684439573812886}
+  - component: {fileID: 7290107503300660804}
   m_Layer: 3
   m_Name: Goblin
   m_TagString: Enemy
@@ -265,3 +267,42 @@ MonoBehaviour:
   cooldown: 3.5
   telegraphRenderer: {fileID: 0}
   telegraphColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+--- !u!114 &-6315684439573812886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2846564975877068431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccaf2f6ebd0b3cf4d9c743f7156ffcb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  animator: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  meleeAttack: {fileID: 0}
+  rangedAttack: {fileID: 0}
+  spriteFacesRight: 1
+--- !u!95 &7290107503300660804
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2846564975877068431}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 1b3240afc56f76d42ba94ab98254e5a2, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

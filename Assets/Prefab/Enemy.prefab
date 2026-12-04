@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: -4726130721935391572}
   - component: {fileID: 1468709116439161964}
   - component: {fileID: -463886820788863705}
+  - component: {fileID: -7036928762737512400}
+  - component: {fileID: -7337505133218557143}
   m_Layer: 3
   m_Name: Enemy
   m_TagString: Enemy
@@ -200,7 +202,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.9791667, y: 0.6875}
+    oldSize: {x: 1, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -242,3 +244,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySfx
   windupClip: {fileID: 8300000, guid: 36c153a591d92bd44b59c6d39ec2e1d9, type: 3}
   hitClip: {fileID: 8300000, guid: a942c81aad5b85b4b9723d58ae9a2989, type: 3}
+--- !u!114 &-7036928762737512400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2846564975877068431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccaf2f6ebd0b3cf4d9c743f7156ffcb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  animator: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  meleeAttack: {fileID: 0}
+  rangedAttack: {fileID: 0}
+  spriteFacesRight: 1
+--- !u!95 &-7337505133218557143
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2846564975877068431}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 7da8fbe18154a3c4d8e4663f7f6a08fa, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
