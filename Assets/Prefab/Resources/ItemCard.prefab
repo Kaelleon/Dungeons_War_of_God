@@ -100,6 +100,7 @@ MonoBehaviour:
   levelText: {fileID: 7381627564983946262}
   descriptionText: {fileID: 5329694045024761607}
   highlight: {fileID: 0}
+  hideWhenEmpty: 1
 --- !u!1 &3560889611969781579
 GameObject:
   m_ObjectHideFlags: 0

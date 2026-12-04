@@ -12,6 +12,7 @@ public class ItemSlotUI : MonoBehaviour, ISelectHandler, IDeselectHandler, IPoin
     [SerializeField] private TMP_Text levelText;        // opcional
     [SerializeField] private TMP_Text descriptionText;  // opcional (pausa y cofre)
     [SerializeField] private GameObject highlight;      // opcional (solo cartas del cofre)
+    [SerializeField] private bool hideWhenEmpty;
 
     private Sprite defaultBackground;
     private bool defaultCaptured;
@@ -20,6 +21,8 @@ public class ItemSlotUI : MonoBehaviour, ISelectHandler, IDeselectHandler, IPoin
     public void Bind(ItemStack stack, ItemFrameSet frames, string extraInfo = null)
     {
         bool has = stack != null && stack.data != null;
+
+        if (hideWhenEmpty) gameObject.SetActive(has);
 
         icon.enabled = has;
         if (has) icon.sprite = stack.data.icon;
