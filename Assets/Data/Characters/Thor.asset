@@ -28,5 +28,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 48e854b425da0e346bda6ecc3a02605a, type: 2}
   - {fileID: 11400000, guid: 70c6d3c16a3fece4b9f283eb07d6a2c1, type: 2}
   - {fileID: 11400000, guid: dec92edac3683c84e9296808c6c1c020, type: 2}
+  attackSound: {fileID: 8300000, guid: eb5d0468ab7c2d348b2dbf9956efc1bd, type: 3}
+  ability1Sound: {fileID: 8300000, guid: 5da98768e917cd548987eb19758046ef, type: 3}
+  ability2Sound: {fileID: 0}
+  ability3Sound: {fileID: 8300000, guid: 81b0b03bc4b5b8a4782e7d914341230e, type: 3}
   gameSprite: {fileID: 5597218861405893352, guid: 77e6f580aa6d37845a5942ddf588e122, type: 3}
   animatorController: {fileID: 22100000, guid: a5265ce6b5d92f841867d7d171fa9c0c, type: 2}

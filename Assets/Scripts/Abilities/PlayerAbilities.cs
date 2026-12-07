@@ -42,6 +42,7 @@ public class PlayerAbilities : MonoBehaviour
         }
 
         OnAbilitiesChanged?.Invoke();
+        GetComponent<PlayerSfx>()?.SetCharacter(character);
     }
 
     private void Update()

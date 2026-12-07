@@ -17,6 +17,7 @@ MonoBehaviour:
     de energ\xEDa m\xE1gica a distancia."
   icon: {fileID: -1015599726942158071, guid: 5a126850172c5334aa4162996a0b9327, type: 3}
   cooldown: 5
+  abilitySound: {fileID: 0}
   duration: 5
   rangedDamage: 25
   specialBulletPrefab: {fileID: 7567341414810703793, guid: b44ed1dd1fa64344b95c5fda9ddbf8fd, type: 3}

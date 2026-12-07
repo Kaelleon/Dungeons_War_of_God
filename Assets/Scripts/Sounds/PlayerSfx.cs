@@ -7,10 +7,15 @@ public class PlayerSfx : MonoBehaviour
     [SerializeField] private PlayerHealth health;
     [SerializeField] private PlayerDash dash;
 
-    [SerializeField] private AudioClip meleeSwing, meleeHit, hurt, death, dashClip;
-    [SerializeField] private AudioClip[] abilityClips = new AudioClip[3];
+    [SerializeField] private AudioClip meleeHit, hurt, death, dashClip;
 
+    private CharacterData currentCharacter;
     private int lastHealth = -1;
+
+    public void SetCharacter(CharacterData character)
+    {
+        currentCharacter = character;
+    }
 
     private void OnEnable()
     {
@@ -28,14 +33,25 @@ public class PlayerSfx : MonoBehaviour
         if (dash != null) dash.OnDashStarted -= OnDash;
     }
 
-    private void OnSwing(Vector2 dir) => AudioManager.PlaySfx(meleeSwing);
+    private void OnSwing(Vector2 dir)
+    {
+        if (currentCharacter != null && currentCharacter.attackSound != null)
+            AudioManager.PlaySfx(currentCharacter.attackSound);
+    }
     private void OnMeleeHit(int count) { if (count > 0) AudioManager.PlaySfx(meleeHit); }
     private void OnDash() => AudioManager.PlaySfx(dashClip);
     private void OnDied() => AudioManager.PlaySfx(death);
 
     private void OnAbility(int index)
     {
-        if (index >= 0 && index < abilityClips.Length) AudioManager.PlaySfx(abilityClips[index]);
+        if (currentCharacter == null) return;
+
+        AudioClip clip = null;
+        if (index == 0) clip = currentCharacter.ability1Sound;
+        else if (index == 1) clip = currentCharacter.ability2Sound;
+        else if (index == 2) clip = currentCharacter.ability3Sound;
+
+        if (clip != null) AudioManager.PlaySfx(clip);
     }
 
     private void OnHealth(int current, int max)

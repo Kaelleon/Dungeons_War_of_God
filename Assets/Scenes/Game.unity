@@ -2872,7 +2872,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &557632404
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3635,15 +3635,10 @@ MonoBehaviour:
   abilities: {fileID: 644047106}
   health: {fileID: 644047103}
   dash: {fileID: 644047104}
-  meleeSwing: {fileID: 8300000, guid: 36c153a591d92bd44b59c6d39ec2e1d9, type: 3}
-  meleeHit: {fileID: 8300000, guid: a942c81aad5b85b4b9723d58ae9a2989, type: 3}
+  meleeHit: {fileID: 0}
   hurt: {fileID: 8300000, guid: 0c0fb31a9c56cb845863eaab5adfb22c, type: 3}
   death: {fileID: 8300000, guid: 3fdb26c4132884f4e9c077ffddb9003a, type: 3}
   dashClip: {fileID: 8300000, guid: f2973b2a0c4ff39498a20f17ae24e6e1, type: 3}
-  abilityClips:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!114 &644047112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4487,7 +4482,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 38.399998, y: 21.599998}
+    oldSize: {x: 38.4, y: 21.6}
     newSize: {x: 38.399998, y: 21.599998}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

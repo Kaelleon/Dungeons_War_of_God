@@ -8,6 +8,9 @@ public abstract class AbilityLogic : AbilityData
     [Header("Lógica de Combate")]
     public float cooldown = 5f;
 
+    [Header("Audio")]
+    public AudioClip abilitySound;
+
     // Método abstracto que cada dios programará a su manera
     public abstract void Activate(Transform playerTransform);
 }
