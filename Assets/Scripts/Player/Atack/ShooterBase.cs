@@ -7,6 +7,7 @@ public abstract class ShooterBase : MonoBehaviour
     [SerializeField] public Bullet bulletPrefab;
     [SerializeField] protected Transform firePoint;
     [SerializeField] protected float fireRate = 0.3f; // segundos entre disparos
+    [SerializeField] protected AudioClip defaultShootClip;
 
     private float nextFireTime;
 
@@ -15,6 +16,7 @@ public abstract class ShooterBase : MonoBehaviour
     public int BuffAttackDamage { get; set; } = 0;
     public int? DamageOverride { get; set; } = null;   // lo usa RangedAttackAbility
     public int AttackDamage => DamageOverride ?? Mathf.Max(1, BaseAttackDamage + BuffAttackDamage);
+    public AudioClip ShootClipOverride { get; set; }
 
     public float BaseAttackSpeedMultiplier { get; set; } = 1f;
     public float BuffAttackSpeedMultiplier { get; set; } = 0f;
@@ -31,6 +33,9 @@ public abstract class ShooterBase : MonoBehaviour
         Bullet bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
         bullet.Setup(AttackDamage);
         bullet.Launch(direction);
+
+        AudioClip clip = ShootClipOverride != null ? ShootClipOverride : defaultShootClip;
+        AudioManager.PlaySfx(clip, 0.7f);
     }
 
     protected Vector2 GetMouseDirection()
