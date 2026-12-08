@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8706280883835754371}
   - component: {fileID: -5818874313838774625}
   - component: {fileID: 7567341414810703793}
+  - component: {fileID: -858186002195795490}
   m_Layer: 0
   m_Name: Bullet_Thor
   m_TagString: Untagged
@@ -172,3 +173,25 @@ MonoBehaviour:
   speed: 12
   lifeTime: 3
   shootSound: {fileID: 8300000, guid: 53dd1bdbd0778d04ab064397dff5aee8, type: 3}
+--- !u!95 &-858186002195795490
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763201657630920856}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 8f73b2449626bc44b98ae6437814b245, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

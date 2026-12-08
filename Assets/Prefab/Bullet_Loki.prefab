@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8706280883835754371}
   - component: {fileID: -5818874313838774625}
   - component: {fileID: 7567341414810703793}
+  - component: {fileID: -27605580472964387}
   m_Layer: 0
   m_Name: Bullet_Loki
   m_TagString: Untagged
@@ -172,3 +173,25 @@ MonoBehaviour:
   speed: 12
   lifeTime: 3
   shootSound: {fileID: 8300000, guid: 3e233fa892e30a34ca2c5fe914249d00, type: 3}
+--- !u!95 &-27605580472964387
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763201657630920856}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
