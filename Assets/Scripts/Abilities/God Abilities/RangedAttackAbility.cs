@@ -11,9 +11,6 @@ public class RangedAttackAbility : AbilityLogic
     [Tooltip("Arrastra aquí el Prefab del proyectil (Bullet) que disparará (Rayo o Magia)")]
     public Bullet specialBulletPrefab;
 
-    [Header("Sonido")]
-    public AudioClip shootClip;
-
     // El cooldown nunca puede ser menor que la duración: así no se pisan dos activaciones
     private void OnValidate()
     {
@@ -22,8 +19,7 @@ public class RangedAttackAbility : AbilityLogic
 
     public override void Activate(Transform playerTransform)
     {
-        //playerTransform.GetComponent<MonoBehaviour>().StartCoroutine(RangedModeRoutine(playerTransform));
-        GetRunner(playerTransform).StartCoroutine(RangedModeRoutine(playerTransform));
+        playerTransform.GetComponent<MonoBehaviour>().StartCoroutine(RangedModeRoutine(playerTransform));
     }
 
     private IEnumerator RangedModeRoutine(Transform player)
@@ -36,13 +32,11 @@ public class RangedAttackAbility : AbilityLogic
         AttackStyleSwitcher.Apply(player, AttackStyle.Ranged);
         if (specialBulletPrefab != null) ranged.bulletPrefab = specialBulletPrefab;
         ranged.DamageOverride = rangedDamage;
-        ranged.ShootClipOverride = shootClip;
 
         yield return new WaitForSeconds(duration);
 
         ranged.bulletPrefab = originalBullet;
         ranged.DamageOverride = null;
-        ranged.ShootClipOverride = null;
 
         CharacterData character = GameSession.SelectedCharacter;
         AttackStyle baseStyle = character != null ? character.attackStyle : AttackStyle.Melee;

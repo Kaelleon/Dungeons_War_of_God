@@ -5,6 +5,7 @@ public class Bullet : MonoBehaviour
 {
     [SerializeField] private float speed = 12f;
     [SerializeField] private float lifeTime = 3f;
+    [SerializeField] private AudioClip shootSound;
 
     private int currentDamage = 1;
     private Rigidbody2D rb;
@@ -27,6 +28,7 @@ public class Bullet : MonoBehaviour
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, angle);
 
+        AudioManager.PlaySfx(shootSound, 0.7f);
         Destroy(gameObject, lifeTime);
     }
 
