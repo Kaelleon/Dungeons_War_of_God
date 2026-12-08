@@ -244,7 +244,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySfx
   windupClip: {fileID: 0}
-  hitClip: {fileID: 0}
+  hitClip: {fileID: 8300000, guid: 5d2589acc3a44354a9f887c6009e3145, type: 3}
 --- !u!114 &9141500180160816473
 MonoBehaviour:
   m_ObjectHideFlags: 0

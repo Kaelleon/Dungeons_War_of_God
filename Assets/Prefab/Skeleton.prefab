@@ -230,7 +230,7 @@ MonoBehaviour:
   recoveryTime: 0.5
   attackCooldown: 3
   aimLine: {fileID: 1216585111099912724}
-  shootClip: {fileID: 0}
+  shootClip: {fileID: 8300000, guid: 53ec3dc7112e1d142a46b79a75707660, type: 3}
 --- !u!114 &-3035896242831165325
 MonoBehaviour:
   m_ObjectHideFlags: 0
