@@ -171,4 +171,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   speed: 12
   lifeTime: 3
-  shootSound: {fileID: 8300000, guid: 887b390d3285abc49b2c56952de5ecf5, type: 3}
+  shootSound: {fileID: 8300000, guid: 3e233fa892e30a34ca2c5fe914249d00, type: 3}
