@@ -230,7 +230,10 @@ MonoBehaviour:
   recoveryTime: 0.15
   attackCooldown: 0.9
   telegraphRenderer: {fileID: 0}
-  telegraphColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  telegraphColor: {r: 1, g: 1, b: 1, a: 1}
+  attackVfxPrefab: {fileID: 6300471484050968037, guid: d1ac5ff89f81a0a44bcfa353609db52b, type: 3}
+  vfxDistance: 1
+  vfxDuration: 0.3
 --- !u!114 &-463886820788863705
 MonoBehaviour:
   m_ObjectHideFlags: 0
