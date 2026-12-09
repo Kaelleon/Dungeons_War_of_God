@@ -233,6 +233,7 @@ MonoBehaviour:
   attackVfxPrefab: {fileID: 6300471484050968037, guid: 784c58379eafab744a296f908f5763a1, type: 3}
   vfxDistance: 1.8
   vfxDuration: 1.1
+  rotateVfx: 1
 --- !u!114 &-463886820788863705
 MonoBehaviour:
   m_ObjectHideFlags: 0

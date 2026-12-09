@@ -30,6 +30,8 @@ public class EnemyMeleeAttack : MonoBehaviour
     private float nextAttackTime;
     private Color originalColor = Color.white;
 
+    [SerializeField] private bool rotateVfx = true;
+
     private void Awake()
     {
         ai = GetComponent<EnemyAI>();
@@ -75,8 +77,20 @@ public class EnemyMeleeAttack : MonoBehaviour
         if (attackVfxPrefab == null) return;
 
         Vector3 spawnPos = transform.position + (Vector3)(aimDirection * vfxDistance);
-        float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
-        GameObject vfx = Instantiate(attackVfxPrefab, spawnPos, Quaternion.Euler(0f, 0f, angle));
+        Quaternion rotation = rotateVfx
+            ? Quaternion.Euler(0f, 0f, Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg)
+            : Quaternion.identity;
+
+
+        GameObject vfx = Instantiate(attackVfxPrefab, spawnPos, rotation);
+
+        SpriteRenderer sr = vfx.GetComponentInChildren<SpriteRenderer>();
+        if (sr != null && aimDirection.x < 0f)
+        {
+            if (rotateVfx) sr.flipY = true;
+            else sr.flipX = true;
+        }
+
         Destroy(vfx, vfxDuration);
     }
 
