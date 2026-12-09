@@ -23,7 +23,7 @@ MonoBehaviour:
   attackPoints: 75
   attackSpeedMultiplier: 0.7
   evasionMultiplier: 0.5
-  attackHitDelay: 0.33
+  attackHitDelay: 0
   abilities:
   - {fileID: 11400000, guid: 48e854b425da0e346bda6ecc3a02605a, type: 2}
   - {fileID: 11400000, guid: 70c6d3c16a3fece4b9f283eb07d6a2c1, type: 2}

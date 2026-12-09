@@ -21,6 +21,7 @@ public class EnemyMeleeAttack : MonoBehaviour
     [SerializeField] private GameObject attackVfxPrefab;
     [SerializeField] private float vfxDistance = 1f;
     [SerializeField] private float vfxDuration = 0.3f;
+    [SerializeField] private float vfxHitDelay = 0f;
 
     // Ganchos para conectar la animación más adelante
     public event Action OnAttackStarted;
@@ -57,16 +58,18 @@ public class EnemyMeleeAttack : MonoBehaviour
 
         // La dirección se fija al inicio: si el jugador se mueve durante el aviso, puede esquivar
         Vector2 aimDirection = ((Vector2)ai.target.position - (Vector2)transform.position).normalized;
-        SetTelegraph(true);
+        //SetTelegraph(true);
 
-        yield return new WaitForSeconds(windupTime);
-        SetTelegraph(false);
+        if (windupTime > 0f) yield return new WaitForSeconds(windupTime);
 
         // Si lo aturdieron durante el aviso, el ataque se cancela
         if (ai.currentState != EnemyAI.EnemyState.Attacking) yield break;
 
         SpawnAttackVfx(aimDirection);
-        TryHitPlayer(aimDirection);
+
+        if (vfxHitDelay > 0f) yield return new WaitForSeconds(vfxHitDelay);
+
+        if (ai.currentState == EnemyAI.EnemyState.Attacking) TryHitPlayer(aimDirection);
 
         yield return new WaitForSeconds(recoveryTime);
         ai.EndAttack();

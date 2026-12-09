@@ -225,7 +225,7 @@ MonoBehaviour:
   attackRange: 1.4
   hitRange: 1.7
   attackArc: 120
-  windupTime: 0.4
+  windupTime: 0.7
   recoveryTime: 0.3
   attackCooldown: 1.5
   telegraphRenderer: {fileID: 0}
@@ -233,6 +233,7 @@ MonoBehaviour:
   attackVfxPrefab: {fileID: 6300471484050968037, guid: f176917390f257a43a9dd7340ff22935, type: 3}
   vfxDistance: 1
   vfxDuration: 0.3
+  rotateVfx: 1
 --- !u!114 &-463886820788863705
 MonoBehaviour:
   m_ObjectHideFlags: 0
