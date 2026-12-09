@@ -14,9 +14,13 @@ public class MeleeAttack : MonoBehaviour
     [SerializeField, Range(10f, 360f)] private float attackArc = 120f; // ángulo del golpe (grados)
     [SerializeField] private float hitDelay = 0f;                      // retraso entre iniciar el ataque y aplicar el daño (para la animación)
 
-    [Header("Feedback (opcional)")]
-    [SerializeField] private Transform slashVisual;                    // objeto que se muestra un instante al atacar
-    [SerializeField] private float slashDuration = 0.12f;
+    [Header("VFX de ataque (opcional)")]
+    [SerializeField] private GameObject attackVfxPrefab;
+    [SerializeField] private float vfxDistance = 1.2f;
+    [SerializeField] private float vfxDuration = 0.3f;
+    [SerializeField] private bool rotateVfx = true;
+
+    public GameObject AttackVfxPrefab { get => attackVfxPrefab; set => attackVfxPrefab = value; }
 
     public float BaseAttackSpeedMultiplier { get; set; } = 1f;
     public float BuffAttackSpeedMultiplier { get; set; } = 0f;
@@ -38,7 +42,6 @@ public class MeleeAttack : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
-        if (slashVisual != null) slashVisual.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -60,8 +63,6 @@ public class MeleeAttack : MonoBehaviour
         nextAttackTime = Time.time + attackCooldown / Mathf.Max(0.1f, AttackSpeedMultiplier);
         OnAttackStarted?.Invoke(direction);
 
-        if (slashVisual != null) StartCoroutine(ShowSlash(direction));
-
         float scaledDelay = hitDelay / Mathf.Max(0.1f, AttackSpeedMultiplier); // la animación también se acelera
         if (scaledDelay <= 0f) ApplyHit(direction);
         else StartCoroutine(HitAfterDelay(direction, scaledDelay));
@@ -76,6 +77,7 @@ public class MeleeAttack : MonoBehaviour
 
     private void ApplyHit(Vector2 direction)
     {
+        SpawnAttackVfx(direction);
         Vector2 origin = transform.position;
         hitThisSwing.Clear();
         int enemiesHit = 0;
@@ -116,12 +118,25 @@ public class MeleeAttack : MonoBehaviour
         OnAttackHit?.Invoke(enemiesHit);
     }
 
-    private IEnumerator ShowSlash(Vector2 direction)
+    private void SpawnAttackVfx(Vector2 direction)
     {
-        slashVisual.right = direction;   // apunta hacia donde se ataca
-        slashVisual.gameObject.SetActive(true);
-        yield return new WaitForSeconds(slashDuration);
-        slashVisual.gameObject.SetActive(false);
+        if (attackVfxPrefab == null) return;
+
+        Vector3 spawnPos = transform.position + (Vector3)(direction * vfxDistance);
+        Quaternion rotation = rotateVfx
+            ? Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg)
+            : Quaternion.identity;
+
+        GameObject vfx = Instantiate(attackVfxPrefab, spawnPos, rotation);
+
+        SpriteRenderer sr = vfx.GetComponentInChildren<SpriteRenderer>();
+        if (sr != null && direction.x < 0f)
+        {
+            if (rotateVfx) sr.flipY = true;
+            else sr.flipX = true;
+        }
+
+        Destroy(vfx, vfxDuration);
     }
 
     private Vector2 GetMouseDirection()

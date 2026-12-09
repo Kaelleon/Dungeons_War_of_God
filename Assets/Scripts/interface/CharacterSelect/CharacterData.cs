@@ -36,5 +36,5 @@ public class CharacterData : ScriptableObject
     [Header("In-Game")]
     public Sprite gameSprite;                            // sprite del campeón en la arena (si no usas animaciones)
     public RuntimeAnimatorController animatorController; // opcional: animaciones de este dios
-
+    public GameObject meleeVfxPrefab;
 }

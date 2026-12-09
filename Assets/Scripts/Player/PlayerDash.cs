@@ -15,6 +15,11 @@ public class PlayerDash : MonoBehaviour
     [SerializeField] private LayerMask enemyLayers;               
     [SerializeField] private float collisionGraceAfterDash = 0.15f;
 
+    [Header("VFX")]
+    [SerializeField] private GameObject dashVfxPrefab;
+    [SerializeField] private float vfxDuration = 0.3f;
+    [SerializeField] private bool rotateVfx = true;
+
     public float EvasionMultiplier { get; set; } = 1f; // Se conectará desde el GameFlowManager
 
     private Rigidbody2D rb;
@@ -61,6 +66,8 @@ public class PlayerDash : MonoBehaviour
             ? movement.MoveInput.normalized
             : movement.LastDirection;
 
+        SpawnDashVfx(dashDir);
+
         rb.linearVelocity = dashDir * (dashBaseSpeed * EvasionMultiplier);
 
         yield return new WaitForSeconds(dashDuration);
@@ -79,6 +86,26 @@ public class PlayerDash : MonoBehaviour
         for (int layer = 0; layer < 32; layer++)
             if ((enemyLayers.value & (1 << layer)) != 0)
                 Physics2D.IgnoreLayerCollision(gameObject.layer, layer, ignored);
+    }
+
+    private void SpawnDashVfx(Vector2 dashDir)
+    {
+        if (dashVfxPrefab == null) return;
+
+        Quaternion rotation = rotateVfx
+            ? Quaternion.Euler(0f, 0f, Mathf.Atan2(dashDir.y, dashDir.x) * Mathf.Rad2Deg)
+            : Quaternion.identity;
+
+        GameObject vfx = Instantiate(dashVfxPrefab, transform.position, rotation);
+
+        SpriteRenderer sr = vfx.GetComponentInChildren<SpriteRenderer>();
+        if (sr != null && dashDir.x < 0f)
+        {
+            if (rotateVfx) sr.flipY = true;
+            else sr.flipX = true;
+        }
+
+        Destroy(vfx, vfxDuration);
     }
 
     private void OnDisable() => SetEnemyCollisionIgnored(false);

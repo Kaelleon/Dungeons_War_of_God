@@ -34,3 +34,4 @@ MonoBehaviour:
   ability3Sound: {fileID: 0}
   gameSprite: {fileID: 1789782572255099338, guid: fbc979c14663a7c4b8bc83334ab7ac9b, type: 3}
   animatorController: {fileID: 22100000, guid: 2de8d3b985ec0304ea013a656148741f, type: 2}
+  meleeVfxPrefab: {fileID: 6300471484050968037, guid: 4b723d78185ea4b4cb54ede9bf0743e5, type: 3}

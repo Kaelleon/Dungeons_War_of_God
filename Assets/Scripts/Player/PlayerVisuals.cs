@@ -22,5 +22,8 @@ public class PlayerVisuals : MonoBehaviour
         // Avisa a PlayerAnimation qué parámetros tiene el controller nuevo
         PlayerAnimation playerAnimation = GetComponent<PlayerAnimation>();
         if (playerAnimation != null) playerAnimation.Refresh();
+
+        MeleeAttack meleeAttack = GetComponent<MeleeAttack>();
+        if (meleeAttack != null) meleeAttack.AttackVfxPrefab = data.meleeVfxPrefab;
     }
 }
