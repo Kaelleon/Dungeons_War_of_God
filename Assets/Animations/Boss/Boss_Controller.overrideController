@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Boss_Controller
+  m_Controller: {fileID: 9100000, guid: be6ab07bbbc1a0c4188cdf6173c6fa8e, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 8eda9f5ac232dfb48ac8c8467823d295, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c1fbe3d6147c1c0468ce5d34b8571184, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 826cf63523420264d9d0e44d8661b4ac, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9d8c435921f49dc428dadc93ddebbcfd, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 81d00ce2d0a73df46b4bb9a0d21d4a40, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8837dee43dd78fb4d8a7f8e54be44e59, type: 2}

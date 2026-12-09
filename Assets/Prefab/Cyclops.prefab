@@ -231,8 +231,8 @@ MonoBehaviour:
   telegraphRenderer: {fileID: 0}
   telegraphColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   attackVfxPrefab: {fileID: 6300471484050968037, guid: 784c58379eafab744a296f908f5763a1, type: 3}
-  vfxDistance: 1
-  vfxDuration: 0.3
+  vfxDistance: 1.8
+  vfxDuration: 1.1
 --- !u!114 &-463886820788863705
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 6871642153821922911}
   - component: {fileID: 1968432516335055200}
   - component: {fileID: -717011231540010270}
+  - component: {fileID: 2412787311315479505}
+  - component: {fileID: 9037134753118655362}
   m_Layer: 3
   m_Name: Boss
   m_TagString: Enemy
@@ -226,6 +228,48 @@ MonoBehaviour:
   attackCooldown: 2.5
   telegraphRenderer: {fileID: 0}
   telegraphColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  attackVfxPrefab: {fileID: 6300471484050968037, guid: c7874538ab1cc5d418e5aba8b4ee0c1a, type: 3}
+  vfxDistance: 1
+  vfxDuration: 0.3
+--- !u!114 &2412787311315479505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314201959203683779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccaf2f6ebd0b3cf4d9c743f7156ffcb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  animator: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  meleeAttack: {fileID: 0}
+  rangedAttack: {fileID: 0}
+  spriteFacesRight: 1
+--- !u!95 &9037134753118655362
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314201959203683779}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 916de4786c0683b48bc59f117265fbbe, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1192774195136483239
 GameObject:
   m_ObjectHideFlags: 0
