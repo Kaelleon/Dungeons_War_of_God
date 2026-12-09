@@ -17,6 +17,11 @@ public class EnemyMeleeAttack : MonoBehaviour
     [SerializeField] private SpriteRenderer telegraphRenderer;         // si está vacío, usa el primer SpriteRenderer hijo
     [SerializeField] private Color telegraphColor = new Color(1f, 0.35f, 0.35f);
 
+    [Header("VFX de ataque")]
+    [SerializeField] private GameObject attackVfxPrefab;
+    [SerializeField] private float vfxDistance = 1f;
+    [SerializeField] private float vfxDuration = 0.3f;
+
     // Ganchos para conectar la animación más adelante
     public event Action OnAttackStarted;
     public event Action OnAttackHit;
@@ -58,10 +63,21 @@ public class EnemyMeleeAttack : MonoBehaviour
         // Si lo aturdieron durante el aviso, el ataque se cancela
         if (ai.currentState != EnemyAI.EnemyState.Attacking) yield break;
 
+        SpawnAttackVfx(aimDirection);
         TryHitPlayer(aimDirection);
 
         yield return new WaitForSeconds(recoveryTime);
         ai.EndAttack();
+    }
+
+    private void SpawnAttackVfx(Vector2 aimDirection)
+    {
+        if (attackVfxPrefab == null) return;
+
+        Vector3 spawnPos = transform.position + (Vector3)(aimDirection * vfxDistance);
+        float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
+        GameObject vfx = Instantiate(attackVfxPrefab, spawnPos, Quaternion.Euler(0f, 0f, angle));
+        Destroy(vfx, vfxDuration);
     }
 
     private void TryHitPlayer(Vector2 aimDirection)
