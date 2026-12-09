@@ -3519,6 +3519,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   collisionGraceAfterDash: 0.15
+  dashVfxPrefab: {fileID: 6300471484050968037, guid: e6a5162194b5d7a46932c996fece11c5, type: 3}
+  vfxDuration: 0.3
+  rotateVfx: 1
 --- !u!114 &644047105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3577,8 +3580,10 @@ MonoBehaviour:
   attackRange: 1.6
   attackArc: 120
   hitDelay: 0
-  slashVisual: {fileID: 0}
-  slashDuration: 0.12
+  attackVfxPrefab: {fileID: 0}
+  vfxDistance: 1.2
+  vfxDuration: 0.3
+  rotateVfx: 1
 --- !u!95 &644047109
 Animator:
   serializedVersion: 7
@@ -4434,7 +4439,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2584637946236264373, guid: 96769266de9d0254eae8a08eaedf3e05, type: 3}
+  m_Sprite: {fileID: 6370015477453837146, guid: 33ea2f453b2e96e42850f482bd8f3cfb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4482,7 +4487,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 38.4, y: 21.6}
+    oldSize: {x: 38.399998, y: 21.599998}
     newSize: {x: 38.399998, y: 21.599998}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
