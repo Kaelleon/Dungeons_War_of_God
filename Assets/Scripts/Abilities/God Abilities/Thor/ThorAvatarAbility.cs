@@ -16,6 +16,9 @@ public class ThorAvatarAbility : AbilityLogic
     public float attackSpeedBoost = 1.5f;
     public int extraDamage = 20;
 
+    [Header("VFX")]
+    public GameObject auraVfxPrefab;
+
     public override void Activate(Transform playerTransform)
     {
         GetRunner(playerTransform).StartCoroutine(AvatarRoutine(playerTransform));
@@ -52,7 +55,16 @@ public class ThorAvatarAbility : AbilityLogic
             melee.BuffAttackDamage += extraDamage;
         }
 
+        GameObject visual = null;
+        if (auraVfxPrefab != null)
+        {
+            visual = Instantiate(auraVfxPrefab, player);
+            visual.transform.localPosition = Vector3.zero;
+        }
+
         yield return new WaitForSeconds(duration);
+
+        if (visual != null) Destroy(visual);
 
         // 3. Revertir los Boosts
         if (move != null) move.BuffSpeedBonus -= speedMultiplierBoost;

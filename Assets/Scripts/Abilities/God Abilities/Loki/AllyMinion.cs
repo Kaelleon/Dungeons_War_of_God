@@ -9,26 +9,43 @@ public class AllyMinion : MonoBehaviour
     public float attackCooldown = 1f;
     public float attackRange = 1.5f;
 
+    [Header("Animación y VFX")]
+    public bool spriteFacesRight = true;
+    public GameObject attackVfxPrefab;
+    public float vfxDuration = 0.3f;
+
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    private static readonly int AttackHash = Animator.StringToHash("Attack");
+
     private Rigidbody2D rb;
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
     private Transform currentTarget;
     private float nextAttackTime;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponentInChildren<Animator>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
     private void Update()
     {
         FindClosestEnemy();
 
+        if (animator != null && animator.runtimeAnimatorController != null)
+            animator.SetFloat(SpeedHash, rb.linearVelocity.magnitude);
+
         if (currentTarget != null && Time.time >= nextAttackTime)
         {
-            float distance = Vector2.Distance(transform.position, currentTarget.position);
-            if (distance <= attackRange)
+            if (spriteRenderer != null)
             {
-                Attack();
+                float dx = currentTarget.position.x - transform.position.x;
+                if (Mathf.Abs(dx) > 0.05f) spriteRenderer.flipX = (dx > 0f) != spriteFacesRight;
             }
+
+            if (Time.time >= nextAttackTime && Vector2.Distance(transform.position, currentTarget.position) <= attackRange) Attack();
         }
     }
 
@@ -72,7 +89,19 @@ public class AllyMinion : MonoBehaviour
     private void Attack()
     {
         nextAttackTime = Time.time + attackCooldown;
+        if (animator != null && animator.runtimeAnimatorController != null)
+            animator.SetTrigger(AttackHash);
+
         Vector2 pushDirection = (currentTarget.position - transform.position).normalized;
+
+        if (attackVfxPrefab != null)
+        {
+            float angle = Mathf.Atan2(pushDirection.y, pushDirection.x) * Mathf.Rad2Deg;
+            GameObject vfx = Instantiate(attackVfxPrefab, currentTarget.position, Quaternion.Euler(0f, 0f, angle));
+            SpriteRenderer sr = vfx.GetComponentInChildren<SpriteRenderer>();
+            if (sr != null && pushDirection.x < 0f) sr.flipY = true;
+            Destroy(vfx, vfxDuration);
+        }
 
         // Dañar a un enemigo normal
         EnemyHealth enemyHealth = currentTarget.GetComponent<EnemyHealth>();

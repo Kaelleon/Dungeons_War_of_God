@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4252100862911448748}
   - component: {fileID: 6780037619558489693}
   - component: {fileID: 6756142729555936374}
+  - component: {fileID: -4642521283383961022}
   m_Layer: 0
   m_Name: Fenrir
   m_TagString: Untagged
@@ -159,7 +160,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.9583333, y: 0.5833333}
+    oldSize: {x: 1, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -183,3 +184,28 @@ MonoBehaviour:
   damage: 20
   attackCooldown: 1
   attackRange: 1.5
+  spriteFacesRight: 1
+  attackVfxPrefab: {fileID: 6300471484050968037, guid: f176917390f257a43a9dd7340ff22935, type: 3}
+  vfxDuration: 0.3
+--- !u!95 &-4642521283383961022
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2279245399298380218}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: e56d1f479b415e3409d5925a310e61dc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

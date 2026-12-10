@@ -11,6 +11,9 @@ public class RangedAttackAbility : AbilityLogic
     [Tooltip("Arrastra aquí el Prefab del proyectil (Bullet) que disparará (Rayo o Magia)")]
     public Bullet specialBulletPrefab;
 
+    [Header("VFX")]
+    public GameObject auraVfxPrefab;
+
     // El cooldown nunca puede ser menor que la duración: así no se pisan dos activaciones
     private void OnValidate()
     {
@@ -33,7 +36,16 @@ public class RangedAttackAbility : AbilityLogic
         if (specialBulletPrefab != null) ranged.bulletPrefab = specialBulletPrefab;
         ranged.DamageOverride = rangedDamage;
 
+        GameObject visual = null;
+        if (auraVfxPrefab != null)
+        {
+            visual = Instantiate(auraVfxPrefab, player);
+            visual.transform.localPosition = Vector3.zero;
+        }
+
         yield return new WaitForSeconds(duration);
+
+        if (visual != null) Destroy(visual);
 
         ranged.bulletPrefab = originalBullet;
         ranged.DamageOverride = null;

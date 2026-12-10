@@ -10,6 +10,9 @@ public class HerculesFrenzyAbility : AbilityLogic
     // La resistencia extrema se simulará curando un poco o dando inmunidad parcial, 
     // pero como ya tiene el escudo, le daremos pura agresividad.
 
+    [Header("VFX")]
+    public GameObject auraVfxPrefab;
+
     public override void Activate(Transform playerTransform)
     {
         playerTransform.GetComponent<MonoBehaviour>().StartCoroutine(FrenzyRoutine(playerTransform));
@@ -23,11 +26,20 @@ public class HerculesFrenzyAbility : AbilityLogic
         melee.BuffAttackDamage += extraDamage;
         melee.BuffAttackSpeedMultiplier += attackSpeedBoost;
 
+        GameObject visual = null;
+        if (auraVfxPrefab != null)
+        {
+            visual = Instantiate(auraVfxPrefab, player);
+            visual.transform.localPosition = Vector3.zero;
+        }
+
         // Efecto de cámara o color rojo aquí si lo deseas
 
         yield return new WaitForSeconds(duration);
 
         melee.BuffAttackDamage -= extraDamage;
         melee.BuffAttackSpeedMultiplier -= attackSpeedBoost;
+
+        if (visual != null) Destroy(visual);
     }
 }

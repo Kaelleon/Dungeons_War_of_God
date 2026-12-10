@@ -14,6 +14,9 @@ public class LokiLineageAbility : AbilityLogic
     public float speedBoost = 1.6f;
     public int poisonExtraDamage = 15;
 
+    [Header("VFX")]
+    public GameObject auraVfxPrefab;
+
     public override void Activate(Transform playerTransform)
     {
         GetRunner(playerTransform).StartCoroutine(LineageRoutine(playerTransform));
@@ -43,7 +46,16 @@ public class LokiLineageAbility : AbilityLogic
         if (move != null) move.BuffSpeedBonus += speedBoost;
         if (melee != null) melee.BuffAttackDamage += poisonExtraDamage;
 
+        GameObject visual = null;
+        if (auraVfxPrefab != null)
+        {
+            visual = Instantiate(auraVfxPrefab, player);
+            visual.transform.localPosition = Vector3.zero;
+        }
+
         yield return new WaitForSeconds(buffDuration);
+
+        if (visual != null) Destroy(visual);
 
         // 3. Quitar el veneno
         if (move != null) move.BuffSpeedBonus -= speedBoost;

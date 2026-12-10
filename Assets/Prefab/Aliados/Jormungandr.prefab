@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2024983269159317495}
   - component: {fileID: 1669384517526423075}
   - component: {fileID: 8473576574069841836}
+  - component: {fileID: -4395536362890110048}
   m_Layer: 0
   m_Name: Jormungandr
   m_TagString: Untagged
@@ -183,3 +184,28 @@ MonoBehaviour:
   damage: 40
   attackCooldown: 1
   attackRange: 1.5
+  spriteFacesRight: 1
+  attackVfxPrefab: {fileID: 6300471484050968037, guid: 1127dfacb2e4bc045b185b40aa17f3d6, type: 3}
+  vfxDuration: 0.3
+--- !u!95 &-4395536362890110048
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5321519616876453223}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 69442dc814adc2b4b85ad38d90ca26f0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

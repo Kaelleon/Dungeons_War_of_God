@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Jormungandr_Controller
+  m_Controller: {fileID: 9100000, guid: be6ab07bbbc1a0c4188cdf6173c6fa8e, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 8eda9f5ac232dfb48ac8c8467823d295, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 31f200f60e74dc44aa0e87da81cf641e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 826cf63523420264d9d0e44d8661b4ac, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ed05b590f5267624a8ed1de130c9a1ce, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 81d00ce2d0a73df46b4bb9a0d21d4a40, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 2eb7f3ad32e47e64d96a93e931a042af, type: 2}
