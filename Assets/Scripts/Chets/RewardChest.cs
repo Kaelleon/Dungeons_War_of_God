@@ -15,6 +15,10 @@ public class RewardChest : MonoBehaviour
     [SerializeField] private Sprite[] openFrames;          // de cerrado a abierto, en orden
     [SerializeField] private float frameTime = 0.08f;
     [SerializeField] private float delayBeforePanel = 0.25f; // pausa con el cofre ya abierto
+    [Header("Efecto de curación")]
+    [SerializeField] private GameObject healVfxPrefab;   // prefab con ParticleSystem (opcional)
+    [SerializeField] private Color healColor = new Color(0.35f, 1f, 0.45f);
+    [SerializeField] private float popupHeight = 1.2f;
 
     private bool isOpening;
 
@@ -46,7 +50,11 @@ public class RewardChest : MonoBehaviour
         if (col != null) col.enabled = false;
 
         PlayerHealth health = player.GetComponent<PlayerHealth>();
-        if (health != null) health.Heal(healAmount);
+        if (health != null) 
+        {
+            int healed = health.Heal(healAmount);
+            if (healed > 0) PlayHealEffect(player, healed);
+        }
         AudioManager.PlaySfx(openClip);
 
         // Animación
@@ -84,5 +92,17 @@ public class RewardChest : MonoBehaviour
             yield return null;
         }
         transform.localScale = start;
+    }
+
+    private void PlayHealEffect(GameObject player, int healed)
+    {
+        DamagePopup.Spawn(player.transform.position + Vector3.up * popupHeight,
+                          "+" + healed, healColor);
+
+        if (healVfxPrefab != null)
+        {
+            GameObject vfx = Instantiate(healVfxPrefab, player.transform);
+            vfx.transform.localPosition = Vector3.zero;
+        }
     }
 }

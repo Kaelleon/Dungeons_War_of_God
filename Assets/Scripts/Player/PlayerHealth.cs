@@ -62,13 +62,15 @@ public class PlayerHealth : MonoBehaviour
             IsDead = true;
             OnDied?.Invoke();
         }
-    }
+    }   
 
-    public void Heal(int amount) //orbes de curación de los cofres
+    public int Heal(int amount) //orbes de curación de los cofres
     {
-        if (IsDead) return;
+        if (IsDead) return 0;
+        int before = CurrentHealth;
         CurrentHealth = Mathf.Min(MaxHealth, CurrentHealth + amount);
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+        return CurrentHealth - before;
     }
 
 #if UNITY_EDITOR

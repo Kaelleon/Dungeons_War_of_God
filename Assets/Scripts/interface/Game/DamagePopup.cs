@@ -15,21 +15,24 @@ public class DamagePopup : MonoBehaviour
     private Color color;
 
     public static void Spawn(Vector3 position, int amount, Color? textColor = null)
+        => Spawn(position, amount.ToString(), textColor);
+
+    public static void Spawn(Vector3 position, string label, Color? textColor = null)
     {
         if (prefab == null) prefab = Resources.Load<DamagePopup>("DamagePopup");
-        if (prefab == null) return; // sin prefab en Resources simplemente no se muestra
+        if (prefab == null) return;
 
         DamagePopup popup = null;
-        while (pool.Count > 0 && popup == null) popup = pool.Dequeue(); // descarta los destruidos al cambiar de escena
+        while (pool.Count > 0 && popup == null) popup = pool.Dequeue();
         if (popup == null) popup = Instantiate(prefab);
 
-        popup.Play(position + (Vector3)(Random.insideUnitCircle * 0.25f), amount, textColor ?? Color.white);
+        popup.Play(position + (Vector3)(Random.insideUnitCircle * 0.25f), label, textColor ?? Color.white);
     }
 
-    private void Play(Vector3 position, int amount, Color textColor)
+    private void Play(Vector3 position, string label, Color textColor)
     {
         transform.position = position;
-        text.text = amount.ToString();
+        text.text = label;
         color = textColor;
         text.color = color;
         age = 0f;

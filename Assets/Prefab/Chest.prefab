@@ -131,7 +131,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.2, y: 1}
+    oldSize: {x: 1.6, y: 1.3333334}
     newSize: {x: 1.2, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -178,3 +178,6 @@ MonoBehaviour:
   - {fileID: 1298015434693851840, guid: 58843ec70aa55714baac491fec83befe, type: 3}
   frameTime: 0.08
   delayBeforePanel: 0.25
+  healVfxPrefab: {fileID: 8271624373161554698, guid: 4556fcfadd17ae847a37567da012ed3b, type: 3}
+  healColor: {r: 1, g: 1, b: 1, a: 1}
+  popupHeight: 1.2
