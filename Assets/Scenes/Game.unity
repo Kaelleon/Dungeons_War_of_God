@@ -3515,10 +3515,6 @@ MonoBehaviour:
   dashBaseSpeed: 25
   dashDuration: 0.4
   dashBaseCooldown: 2
-  enemyLayers:
-    serializedVersion: 2
-    m_Bits: 8
-  collisionGraceAfterDash: 0.15
   dashVfxPrefab: {fileID: 6300471484050968037, guid: e6a5162194b5d7a46932c996fece11c5, type: 3}
   vfxDuration: 0.3
   rotateVfx: 1

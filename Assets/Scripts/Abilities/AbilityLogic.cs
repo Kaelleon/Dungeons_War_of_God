@@ -5,6 +5,12 @@ public abstract class AbilityLogic : AbilityData
 {
     protected static MonoBehaviour GetRunner(Transform player) => player.GetComponent<PlayerAbilities>();
 
+    protected static int ScaleDamage(int baseDamage)
+    {
+        float bonus = PlayerInventory.Instance != null ? PlayerInventory.Instance.GetBonuses().attackDamage : 0f;
+        return Mathf.RoundToInt(baseDamage * (1f + bonus));
+    }
+
     [Header("Lógica de Combate")]
     public float cooldown = 5f;
 

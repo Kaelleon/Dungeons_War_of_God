@@ -19,7 +19,7 @@ MonoBehaviour:
   cooldown: 22
   abilitySound: {fileID: 0}
   detectionRadius: 8
-  lightningDamage: 40
+  lightningDamage: 65
   lightningStrikePrefab: {fileID: 6300471484050968037, guid: 8e0f4e6f57f438a46aad21430c54d0dd, type: 3}
   duration: 6
   speedMultiplierBoost: 1.5

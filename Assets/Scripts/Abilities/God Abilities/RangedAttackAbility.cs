@@ -43,12 +43,15 @@ public class RangedAttackAbility : AbilityLogic
             visual.transform.localPosition = Vector3.zero;
         }
 
+        ranged.DamageOverride = ScaleDamage(rangedDamage);
+
         yield return new WaitForSeconds(duration);
 
-        if (visual != null) Destroy(visual);
 
         ranged.bulletPrefab = originalBullet;
         ranged.DamageOverride = null;
+
+        if (visual != null) Destroy(visual);
 
         CharacterData character = GameSession.SelectedCharacter;
         AttackStyle baseStyle = character != null ? character.attackStyle : AttackStyle.Melee;

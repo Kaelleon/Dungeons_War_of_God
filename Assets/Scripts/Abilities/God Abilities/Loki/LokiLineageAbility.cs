@@ -32,12 +32,16 @@ public class LokiLineageAbility : AbilityLogic
         if (fenrirPrefab != null)
         {
             GameObject fenrir = Instantiate(fenrirPrefab, player.position + Vector3.left * 1.5f, Quaternion.identity);
+            AllyMinion m = fenrir.GetComponent<AllyMinion>();
+            if (m != null) m.damage = ScaleDamage(m.damage);
             Destroy(fenrir, summonDuration);
         }
 
         if (jormungandrPrefab != null)
         {
             GameObject jormungandr = Instantiate(jormungandrPrefab, player.position + Vector3.right * 1.5f, Quaternion.identity);
+            AllyMinion m = jormungandr.GetComponent<AllyMinion>();
+            if (m != null) m.damage = ScaleDamage(m.damage);
             Destroy(jormungandr, summonDuration);
         }
 
@@ -45,8 +49,9 @@ public class LokiLineageAbility : AbilityLogic
         PlayerMovement move = player.GetComponent<PlayerMovement>();
         MeleeAttack melee = player.GetComponentInChildren<MeleeAttack>(true);
 
+        int finalPoison = ScaleDamage(poisonExtraDamage);
         if (move != null) move.BuffSpeedBonus += speedBoost;
-        if (melee != null) melee.BuffAttackDamage += poisonExtraDamage;
+        if (melee != null) melee.BuffAttackDamage += finalPoison;
 
         GameObject visual = null;
         if (auraVfxPrefab != null)
@@ -61,6 +66,6 @@ public class LokiLineageAbility : AbilityLogic
 
         // 3. Quitar el veneno
         if (move != null) move.BuffSpeedBonus -= speedBoost;
-        if (melee != null) melee.BuffAttackDamage -= poisonExtraDamage;
+        if (melee != null) melee.BuffAttackDamage -= finalPoison;
     }
 }

@@ -20,7 +20,7 @@ MonoBehaviour:
   abilitySound: {fileID: 0}
   dashSpeed: 20
   duration: 0.4
-  damage: 30
+  damage: 45
   knockbackForce: 15
   hitboxRadius: 1.5
   chargeVfxPrefab: {fileID: 6300471484050968037, guid: 866b41b373a7f62448d34d168c0a5a32, type: 3}

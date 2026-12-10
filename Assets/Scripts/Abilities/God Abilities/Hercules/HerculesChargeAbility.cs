@@ -49,6 +49,8 @@ public class HerculesChargeAbility : AbilityLogic
         HashSet<GameObject> enemiesHit = new HashSet<GameObject>();
         float timer = 0f;
 
+        int finalDamage = ScaleDamage(damage);
+
         // 3. Ejecutar el trayecto
         while (timer < duration)
         {
@@ -67,8 +69,8 @@ public class HerculesChargeAbility : AbilityLogic
                     if (enemiesHit.Add(enemyObj))
                     {
                         // Le hacemos daño y lo hacemos retroceder en la misma dirección de nuestro dash
-                        hit.GetComponent<EnemyHealth>()?.TakeDamage(damage, dir * knockbackForce);
-                        hit.GetComponent<BossHealth>()?.TakeDamage(damage, dir);
+                        hit.GetComponent<EnemyHealth>()?.TakeDamage(finalDamage, dir * knockbackForce);
+                        hit.GetComponent<BossHealth>()?.TakeDamage(finalDamage, dir);
                     }
                 }
             }

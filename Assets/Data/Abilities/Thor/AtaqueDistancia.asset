@@ -19,6 +19,6 @@ MonoBehaviour:
   cooldown: 12
   abilitySound: {fileID: 8300000, guid: 53dd1bdbd0778d04ab064397dff5aee8, type: 3}
   duration: 5
-  rangedDamage: 25
+  rangedDamage: 35
   specialBulletPrefab: {fileID: 7567341414810703793, guid: 0baf17ff9c8114d46825c32c449d921c, type: 3}
   auraVfxPrefab: {fileID: 6300471484050968037, guid: ddce310ee677b064ea27e20747f35c76, type: 3}

@@ -26,6 +26,9 @@ public class ThorAvatarAbility : AbilityLogic
 
     private IEnumerator AvatarRoutine(Transform player)
     {
+        int finalLightning = ScaleDamage(lightningDamage);
+        int finalExtraDamage = ScaleDamage(extraDamage);
+
         // 1. Rastrear enemigos y lanzarles un rayo a cada uno
         Collider2D[] hits = Physics2D.OverlapCircleAll(player.position, detectionRadius);
         foreach (Collider2D hit in hits)
@@ -39,8 +42,8 @@ public class ThorAvatarAbility : AbilityLogic
                 }
 
                 // Aplicar el daño directo
-                hit.GetComponent<EnemyHealth>()?.TakeDamage(lightningDamage, Vector2.zero);
-                hit.GetComponent<BossHealth>()?.TakeDamage(lightningDamage, Vector2.zero);
+                hit.GetComponent<EnemyHealth>()?.TakeDamage(finalLightning, Vector2.zero);
+                hit.GetComponent<BossHealth>()?.TakeDamage(finalLightning, Vector2.zero);
             }
         }
 
@@ -52,7 +55,7 @@ public class ThorAvatarAbility : AbilityLogic
         if (melee != null)
         {
             melee.BuffAttackSpeedMultiplier += attackSpeedBoost;
-            melee.BuffAttackDamage += extraDamage;
+            melee.BuffAttackDamage += finalExtraDamage;
         }
 
         GameObject visual = null;
@@ -71,7 +74,7 @@ public class ThorAvatarAbility : AbilityLogic
         if (melee != null)
         {
             melee.BuffAttackSpeedMultiplier -= attackSpeedBoost;
-            melee.BuffAttackDamage -= extraDamage;
+            melee.BuffAttackDamage -= finalExtraDamage;
         }
     }
 }

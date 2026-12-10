@@ -23,7 +23,8 @@ public class HerculesFrenzyAbility : AbilityLogic
         MeleeAttack melee = player.GetComponentInChildren<MeleeAttack>(true);
         if (melee == null) yield break;
 
-        melee.BuffAttackDamage += extraDamage;
+        int finalExtraDamage = ScaleDamage(extraDamage);
+        melee.BuffAttackDamage += finalExtraDamage;
         melee.BuffAttackSpeedMultiplier += attackSpeedBoost;
 
         GameObject visual = null;
@@ -33,11 +34,9 @@ public class HerculesFrenzyAbility : AbilityLogic
             visual.transform.localPosition = Vector3.zero;
         }
 
-        // Efecto de cámara o color rojo aquí si lo deseas
-
         yield return new WaitForSeconds(duration);
 
-        melee.BuffAttackDamage -= extraDamage;
+        melee.BuffAttackDamage -= finalExtraDamage;
         melee.BuffAttackSpeedMultiplier -= attackSpeedBoost;
 
         if (visual != null) Destroy(visual);

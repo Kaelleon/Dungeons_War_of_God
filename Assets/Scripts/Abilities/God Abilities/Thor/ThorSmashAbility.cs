@@ -14,6 +14,8 @@ public class ThorSmashAbility : AbilityLogic
 
     public override void Activate(Transform playerTransform)
     {
+        int finalDamage = ScaleDamage(damage);
+
         // 1. Efecto visual (opcional), escalado para que cubra el área del golpe
         if (impactEffectPrefab != null)
         {
@@ -34,7 +36,7 @@ public class ThorSmashAbility : AbilityLogic
             if (target == null) continue;
 
             Vector2 pushDirection = (hit.transform.position - playerTransform.position).normalized;
-            target.TakeDamage(damage, pushDirection * knockbackMultiplier);
+            target.TakeDamage(finalDamage, pushDirection * knockbackMultiplier);
             hitAny = true;
         }
 
