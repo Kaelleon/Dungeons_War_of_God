@@ -3302,7 +3302,7 @@ GameObject:
   - component: {fileID: 644047111}
   - component: {fileID: 644047113}
   - component: {fileID: 644047112}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}

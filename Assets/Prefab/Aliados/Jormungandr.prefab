@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1669384517526423075}
   - component: {fileID: 8473576574069841836}
   - component: {fileID: -4395536362890110048}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Jormungandr
   m_TagString: Untagged
   m_Icon: {fileID: 0}

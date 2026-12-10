@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6780037619558489693}
   - component: {fileID: 6756142729555936374}
   - component: {fileID: -4642521283383961022}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Fenrir
   m_TagString: Untagged
   m_Icon: {fileID: 0}

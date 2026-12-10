@@ -233,6 +233,7 @@ MonoBehaviour:
   attackVfxPrefab: {fileID: 6300471484050968037, guid: f176917390f257a43a9dd7340ff22935, type: 3}
   vfxDistance: 1
   vfxDuration: 0.3
+  vfxHitDelay: 0
   rotateVfx: 1
 --- !u!114 &-463886820788863705
 MonoBehaviour:
@@ -275,7 +276,7 @@ Animator:
   m_GameObject: {fileID: 2846564975877068431}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: 7da8fbe18154a3c4d8e4663f7f6a08fa, type: 2}
+  m_Controller: {fileID: 22100000, guid: 1de0e714870040345b4603a0e4b410d3, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
