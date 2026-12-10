@@ -1,22 +1,10 @@
 fileFormatVersion: 2
-guid: a6daba9a65d26b64a87e507936b4bd9e
+guid: e01ed8dc58c07154f8cfdccb44067897
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7710109116422761100
-    second: Retrato pixelado de Loki con corona dorada-1_0
-  - first:
-      213: 6520951593644903555
-    second: Retrato pixelado de Loki con corona dorada-1_1
-  - first:
-      213: -2865609285333369442
-    second: Retrato pixelado de Loki con corona dorada-1_2
-  - first:
-      213: -2810340812867559062
-    second: Retrato pixelado de Loki con corona dorada-1_3
-  - first:
-      213: 2851167380560566971
-    second: Retrato pixelado de Loki con corona dorada-1_4
+      213: 1969561902830717591
+    second: RetratoHercules_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -125,35 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Retrato pixelado de Loki con corona dorada-1_0
+      name: RetratoHercules_0
       rect:
         serializedVersion: 2
-        x: 780
-        y: 1211
-        width: 25
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c8a21e7346fcffa60800000000000000
-      internalID: 7710109116422761100
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Retrato pixelado de Loki con corona dorada-1_1
-      rect:
-        serializedVersion: 2
-        x: 0
+        x: 13
         y: 0
-        width: 1220
-        height: 1200
+        width: 1225
+        height: 1226
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -162,74 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 38cc8b8cce21f7a50800000000000000
-      internalID: 6520951593644903555
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Retrato pixelado de Loki con corona dorada-1_2
-      rect:
-        serializedVersion: 2
-        x: 24
-        y: 215
-        width: 19
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e9db4a2a98f4b38d0800000000000000
-      internalID: -2865609285333369442
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Retrato pixelado de Loki con corona dorada-1_3
-      rect:
-        serializedVersion: 2
-        x: 1133
-        y: 177
-        width: 8
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a612f37abe9aff8d0800000000000000
-      internalID: -2810340812867559062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Retrato pixelado de Loki con corona dorada-1_4
-      rect:
-        serializedVersion: 2
-        x: 1133
-        y: 168
-        width: 6
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bba5e7160a1619720800000000000000
-      internalID: 2851167380560566971
+      spriteID: 79a0e5d8d1a455b10800000000000000
+      internalID: 1969561902830717591
       vertices: []
       indices: 
       edges: []
@@ -248,11 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Retrato pixelado de Loki con corona dorada-1_0: 7710109116422761100
-      Retrato pixelado de Loki con corona dorada-1_1: 6520951593644903555
-      Retrato pixelado de Loki con corona dorada-1_2: -2865609285333369442
-      Retrato pixelado de Loki con corona dorada-1_3: -2810340812867559062
-      Retrato pixelado de Loki con corona dorada-1_4: 2851167380560566971
+      RetratoHercules_0: 1969561902830717591
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

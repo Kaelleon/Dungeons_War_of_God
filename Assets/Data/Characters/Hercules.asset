@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   characterName: "H\xE9rcules"
   characterClass: Guerrero
-  portrait: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
+  portrait: {fileID: 1969561902830717591, guid: e01ed8dc58c07154f8cfdccb44067897, type: 3}
   fullBody: {fileID: 1789782572255099338, guid: fbc979c14663a7c4b8bc83334ab7ac9b, type: 3}
   attackStyle: 0
   maxHealth: 120

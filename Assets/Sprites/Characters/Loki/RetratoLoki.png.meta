@@ -1,10 +1,22 @@
 fileFormatVersion: 2
-guid: bcb72ed7b6946f24eb4b44fbd25fb588
+guid: ae3e8c781e7ae514eb2e95abad3d6198
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6588167108808711316
-    second: Retrato pixelado del guerrero barbudo-3_0
+      213: -5724107175971487881
+    second: RetratoLoki_0
+  - first:
+      213: 6745609930850685623
+    second: RetratoLoki_1
+  - first:
+      213: -1119906560752445513
+    second: RetratoLoki_2
+  - first:
+      213: -6304074303412640442
+    second: RetratoLoki_3
+  - first:
+      213: 8323007090530833149
+    second: RetratoLoki_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +125,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Retrato pixelado del guerrero barbudo-3_0
+      name: RetratoLoki_0
       rect:
         serializedVersion: 2
-        x: 13
-        y: 0
-        width: 1225
-        height: 1226
+        x: 780
+        y: 1211
+        width: 25
+        height: 19
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +140,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 49c9471741fdd6b50800000000000000
-      internalID: 6588167108808711316
+      spriteID: 77f74ffd9d2ef80b0800000000000000
+      internalID: -5724107175971487881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetratoLoki_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1220
+        height: 1200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b2d3b90e783d9d50800000000000000
+      internalID: 6745609930850685623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetratoLoki_2
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 215
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b798b0aaea4570f0800000000000000
+      internalID: -1119906560752445513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetratoLoki_3
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 177
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 645eb6b42dd6388a0800000000000000
+      internalID: -6304074303412640442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetratoLoki_4
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 168
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df2d5260ad2418370800000000000000
+      internalID: 8323007090530833149
       vertices: []
       indices: 
       edges: []
@@ -148,7 +248,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Retrato pixelado del guerrero barbudo-3_0: 6588167108808711316
+      RetratoLoki_0: -5724107175971487881
+      RetratoLoki_1: 6745609930850685623
+      RetratoLoki_2: -1119906560752445513
+      RetratoLoki_3: -6304074303412640442
+      RetratoLoki_4: 8323007090530833149
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

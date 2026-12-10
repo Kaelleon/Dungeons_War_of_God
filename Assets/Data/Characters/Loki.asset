@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   characterName: Loki
   characterClass: Asesino
-  portrait: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
+  portrait: {fileID: 6745609930850685623, guid: ae3e8c781e7ae514eb2e95abad3d6198, type: 3}
   fullBody: {fileID: -1509966652741187204, guid: 2cc1591805c2fe04ba0c1e895125d682, type: 3}
   attackStyle: 0
   maxHealth: 90

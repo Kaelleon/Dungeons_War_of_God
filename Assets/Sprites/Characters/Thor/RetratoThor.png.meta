@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b60531db0f8a5554db1f82749bf73b17
+guid: 9da9eb89b207ebe4d8745837ed2edbf4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5684248799345565174
-    second: Retrato pixelado de Thor con casco alado-2_0
+      213: 4597731190274309498
+    second: RetratoThor_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Retrato pixelado de Thor con casco alado-2_0
+      name: RetratoThor_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a02211c55dd7d11b0800000000000000
-      internalID: -5684248799345565174
+      spriteID: a7db801682c6ecf30800000000000000
+      internalID: 4597731190274309498
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Retrato pixelado de Thor con casco alado-2_0: -5684248799345565174
+      RetratoThor_0: 4597731190274309498
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
