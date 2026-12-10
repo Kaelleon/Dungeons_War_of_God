@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8800322468151360139}
   - component: {fileID: 3954469098219111085}
   - component: {fileID: 34443371990365238}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: VFX_ThorSmash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ Animator:
   m_GameObject: {fileID: 6300471484050968037}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: 8c703e9faad2c3f428c77dfd266759f2, type: 2}
+  m_Controller: {fileID: 22100000, guid: e3e3cb07bf8e62044abc9cca3781abdb, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

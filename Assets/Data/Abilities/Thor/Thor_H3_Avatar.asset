@@ -17,10 +17,12 @@ MonoBehaviour:
     aumento temporal de da\xF1o, velocidad de ataque y movimiento."
   icon: {fileID: -4395618254921720797, guid: fac41e83c7f43ee40b8dfe6a4a6c4063, type: 3}
   cooldown: 5
+  abilitySound: {fileID: 0}
   detectionRadius: 8
   lightningDamage: 40
-  lightningStrikePrefab: {fileID: 0}
+  lightningStrikePrefab: {fileID: 6300471484050968037, guid: 8e0f4e6f57f438a46aad21430c54d0dd, type: 3}
   duration: 6
   speedMultiplierBoost: 1.5
   attackSpeedBoost: 1.5
   extraDamage: 20
+  auraVfxPrefab: {fileID: 6300471484050968037, guid: 9732e2ccc561f3c4eaab5a283a0034d5, type: 3}
