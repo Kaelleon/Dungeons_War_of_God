@@ -36,13 +36,13 @@ public class HerculesChargeAbility : AbilityLogic
         Vector2 dir = rb.linearVelocity.normalized;
         if (dir == Vector2.zero) dir = Vector2.right;
 
-        GameObject visual = null;
         if (chargeVfxPrefab != null)
         {
             float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-            visual = Instantiate(chargeVfxPrefab, player.position, Quaternion.Euler(0f, 0f, angle), player);
+            GameObject visual = Instantiate(chargeVfxPrefab, player.position, Quaternion.Euler(0f, 0f, angle));
             SpriteRenderer sr = visual.GetComponentInChildren<SpriteRenderer>();
             if (sr != null && dir.x < 0f) sr.flipY = true;
+            Destroy(visual, 0.8f);
         }
 
         // Lista para recordar a quiénes ya atropellamos y no hacerles daño múltiple
@@ -80,7 +80,5 @@ public class HerculesChargeAbility : AbilityLogic
         // 4. Restaurar estado normal al terminar
         if (health != null) health.PopInvulnerability();
         movement.CanMove = true;
-
-        if (visual != null) Destroy(visual);
     }
 }

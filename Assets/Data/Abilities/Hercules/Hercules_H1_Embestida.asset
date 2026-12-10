@@ -17,8 +17,10 @@ MonoBehaviour:
     a todos los enemigos en su camino."
   icon: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
   cooldown: 5
+  abilitySound: {fileID: 0}
   dashSpeed: 20
   duration: 0.4
   damage: 30
   knockbackForce: 15
   hitboxRadius: 1.5
+  chargeVfxPrefab: {fileID: 6300471484050968037, guid: 866b41b373a7f62448d34d168c0a5a32, type: 3}

@@ -17,6 +17,8 @@ MonoBehaviour:
     velocidad de ataque y otorgando resistencia extrema por un tiempo limitado."
   icon: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
   cooldown: 5
+  abilitySound: {fileID: 0}
   duration: 5
   extraDamage: 35
   attackSpeedBoost: 2
+  auraVfxPrefab: {fileID: 6300471484050968037, guid: 35e11a03acf96fc41b8139c6a3070ff3, type: 3}
