@@ -17,7 +17,7 @@ MonoBehaviour:
     recibe un gran impulso de velocidad de movimiento y sus ataques con daga aplican
     veneno."
   icon: {fileID: 8669662682751046717, guid: b143ea964b407dd4987600ff06836d4d, type: 3}
-  cooldown: 5
+  cooldown: 24
   abilitySound: {fileID: 0}
   fenrirPrefab: {fileID: 2279245399298380218, guid: 7fa27990de7217d44977e8a73267ba42, type: 3}
   jormungandrPrefab: {fileID: 5321519616876453223, guid: bb68262be932b0e43acbeead3cf4bbbf, type: 3}

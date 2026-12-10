@@ -16,7 +16,7 @@ MonoBehaviour:
   description: "Obtiene un escudo temporal que bloquea gran cantidad de da\xF1o y
     lo hace inmune a ser empujado o interrumpido."
   icon: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
-  cooldown: 5
+  cooldown: 12
   abilitySound: {fileID: 0}
   duration: 4
   shieldVisualPrefab: {fileID: 6300471484050968037, guid: 979579f1d53d7d9428f408981b493e08, type: 3}

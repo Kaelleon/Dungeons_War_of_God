@@ -16,6 +16,7 @@ MonoBehaviour:
   description: "Genera una copia m\xE1gica exacta que atrae la atenci\xF3n y distrae
     a los enemigos durante un tiempo limitado"
   icon: {fileID: 5762964619451691618, guid: 0031cf0dd6e7a0b47804e3252c4a696c, type: 3}
-  cooldown: 8
+  cooldown: 12
+  abilitySound: {fileID: 0}
   clonePrefab: {fileID: 1950301458487501374, guid: bee3eb62b807f784d8abf840fe4eb6ac, type: 3}
   cloneDuration: 5

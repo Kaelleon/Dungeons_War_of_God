@@ -16,7 +16,7 @@ MonoBehaviour:
   description: "Reemplaza temporalmente los ataques cuerpo a cuerpo por el lanzamiento
     de r\xE1fagas de rayos a distancia."
   icon: {fileID: 3800202167116691454, guid: b02828161901ce44ab7533858cdae925, type: 3}
-  cooldown: 5
+  cooldown: 12
   abilitySound: {fileID: 8300000, guid: 53dd1bdbd0778d04ab064397dff5aee8, type: 3}
   duration: 5
   rangedDamage: 25

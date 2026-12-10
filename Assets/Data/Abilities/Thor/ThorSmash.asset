@@ -16,7 +16,7 @@ MonoBehaviour:
   description: "Impacta el martillo contra el suelo, desplegando una c\xFApula expansiva
     de rayos que inflige da\xF1o masivo en \xE1rea"
   icon: {fileID: 5767034713019165297, guid: 84736699a711cea4a9ed5c8cb1b2a6dd, type: 3}
-  cooldown: 5
+  cooldown: 7
   abilitySound: {fileID: 8300000, guid: 207bba8aa62c1454cb27dee07f12253e, type: 3}
   damage: 50
   radius: 4
