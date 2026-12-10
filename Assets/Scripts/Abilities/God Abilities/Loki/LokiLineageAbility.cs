@@ -17,6 +17,8 @@ public class LokiLineageAbility : AbilityLogic
     [Header("VFX")]
     public GameObject auraVfxPrefab;
 
+    public Vector3 auraOffset = new Vector3(0f, 0.8f, 0f);
+
     public override void Activate(Transform playerTransform)
     {
         GetRunner(playerTransform).StartCoroutine(LineageRoutine(playerTransform));
@@ -50,7 +52,7 @@ public class LokiLineageAbility : AbilityLogic
         if (auraVfxPrefab != null)
         {
             visual = Instantiate(auraVfxPrefab, player);
-            visual.transform.localPosition = Vector3.zero;
+            visual.transform.localPosition = auraOffset;
         }
 
         yield return new WaitForSeconds(buffDuration);

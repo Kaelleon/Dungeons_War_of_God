@@ -21,3 +21,4 @@ MonoBehaviour:
   duration: 5
   rangedDamage: 25
   specialBulletPrefab: {fileID: 7567341414810703793, guid: 9a9c0d012d43faa45b2162aa2f37af79, type: 3}
+  auraVfxPrefab: {fileID: 6300471484050968037, guid: cd4e6afe73c55504abfdbe6cdaa4ed3b, type: 3}
