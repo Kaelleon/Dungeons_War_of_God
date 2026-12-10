@@ -11959,7 +11959,7 @@ MonoBehaviour:
   gameLoop: {fileID: 1045689836}
   chestPrefab: {fileID: 1512694608546463104, guid: 655285d8cd3a5f7449b4d26b172c744d, type: 3}
   arenaBounds: {fileID: 745993387}
-  killsPerChest: 1
+  killsPerChest: 12
   maxChestsAtOnce: 2
   edgeMargin: 10
 --- !u!4 &1201389056

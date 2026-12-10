@@ -57,7 +57,7 @@ public class ItemSlotUI : MonoBehaviour, ISelectHandler, IDeselectHandler, IPoin
                     ? "Nivel máximo"
                     : "Para subir de nivel faltan " + (ItemData.CopiesAtTier(stack.tier) - stack.xp) + " copia(s) del objeto base";
 
-            descriptionText.text = stack.data.description + "\n" + stack.data.GetStatsText(stack.tier) + "\n" + upgrade;
+            descriptionText.text = stack.data.description + "\n" + stack.data.GetStatsText(stack.tier, stack.xp) + "\n" + upgrade;
         }
     }
 

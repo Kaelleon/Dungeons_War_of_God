@@ -64,13 +64,13 @@ public class PlayerInventory : MonoBehaviour
         ItemBonuses b = new ItemBonuses();
         foreach (ItemStack s in stacks)
         {
-            int c = ItemData.CopiesAtTier(s.tier);
-            b.maxHealth += s.data.maxHealthBonus * c;
-            b.defense += s.data.defenseBonus * c;
-            b.moveSpeed += s.data.moveSpeedBonus * c;
-            b.attackDamage += s.data.attackDamageBonus * c;
-            b.attackSpeed += s.data.attackSpeedBonus * c;
-            b.evasion += s.data.evasionBonus * c;
+            float m = ItemData.StatMultiplier(s.tier, s.xp);
+            b.maxHealth += Mathf.RoundToInt(s.data.maxHealthBonus * m);
+            b.defense += s.data.defenseBonus * m;
+            b.moveSpeed += s.data.moveSpeedBonus * m;
+            b.attackDamage += s.data.attackDamageBonus * m;
+            b.attackSpeed += s.data.attackSpeedBonus * m;
+            b.evasion += s.data.evasionBonus * m;
         }
         return b;
     }
