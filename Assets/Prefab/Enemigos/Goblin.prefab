@@ -234,6 +234,7 @@ MonoBehaviour:
   attackVfxPrefab: {fileID: 6300471484050968037, guid: d1ac5ff89f81a0a44bcfa353609db52b, type: 3}
   vfxDistance: 1
   vfxDuration: 0.3
+  vfxHitDelay: 0
   rotateVfx: 1
 --- !u!114 &-463886820788863705
 MonoBehaviour:
@@ -248,7 +249,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySfx
   windupClip: {fileID: 0}
-  hitClip: {fileID: 8300000, guid: 5d2589acc3a44354a9f887c6009e3145, type: 3}
+  hitClip: {fileID: 8300000, guid: 5eca801059039a444aa448219c3d4553, type: 3}
 --- !u!114 &9141500180160816473
 MonoBehaviour:
   m_ObjectHideFlags: 0
