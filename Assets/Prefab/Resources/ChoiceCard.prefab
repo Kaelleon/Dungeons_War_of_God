@@ -102,6 +102,7 @@ MonoBehaviour:
   levelText: {fileID: 7381627564983946262}
   descriptionText: {fileID: 5329694045024761607}
   highlight: {fileID: 5008465672500463643}
+  hideWhenEmpty: 0
 --- !u!114 &8724822551965675090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -490,7 +491,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.3113, y: 68}
+  m_AnchoredPosition: {x: -0, y: 68}
   m_SizeDelta: {x: 362.96, y: 69.7303}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8986319960287643829
