@@ -27,11 +27,24 @@ public class ArcadeGameLoop : MonoBehaviour
     private const float COMBO_TIMEOUT = 3f;
     private float lastKillTime = 0f;
 
-    [Header("Progresión de Oleadas")]
+    [Header("Progresión de Oleadas (enemigos por oleada)")]
     public int killCount = 0;
-    public int killsForFase2 = 15;
-    public int killsForClimax = 35;
-    public int killsForBoss = 50;
+    public int baseEnemiesFase1 = 8;
+    public int baseEnemiesFase2 = 12;
+    public int baseEnemiesClimax = 16;
+    public int extraEnemiesPerBoss = 2; 
+
+    public int GetRequiredKillsForCurrentPhase()
+    {
+        int extra = difficultyLevel * extraEnemiesPerBoss;
+        switch (currentPhase)
+        {
+            case GamePhase.Fase1: return baseEnemiesFase1 + extra;
+            case GamePhase.Fase2: return baseEnemiesFase2 + extra;
+            case GamePhase.Climax: return baseEnemiesClimax + extra;
+            default: return 0;
+        }
+    }
 
     // "Action<int>" significa que este evento enviará un número entero (el puntaje) a quien lo "escuche".
     public event Action<int> OnScoreUpdated;
@@ -139,29 +152,28 @@ public class ArcadeGameLoop : MonoBehaviour
     // Revisa si ya matamos suficientes enemigos para avanzar a la siguiente dificultad de oleadas
     private void CheckPhaseProgression()
     {
-        if (currentPhase == GamePhase.Fase1 && killCount >= killsForFase2)
-            AdvancePhase(GamePhase.Fase2);
-        else if (currentPhase == GamePhase.Fase2 && killCount >= killsForClimax)
-            AdvancePhase(GamePhase.Climax);
-        else if (currentPhase == GamePhase.Climax && killCount >= killsForBoss)
-            AdvancePhase(GamePhase.Jefe);
+        int required = GetRequiredKillsForCurrentPhase();
+        if (required <= 0 || killCount < required) return;
+
+        if (currentPhase == GamePhase.Fase1) AdvancePhase(GamePhase.Fase2);
+        else if (currentPhase == GamePhase.Fase2) AdvancePhase(GamePhase.Climax);
+        else if (currentPhase == GamePhase.Climax) AdvancePhase(GamePhase.Jefe);
     }
 
     private void AdvancePhase(GamePhase newPhase)
     {
         currentPhase = newPhase;
-        OnPhaseChanged?.Invoke(currentPhase); // Avisa al Spawner que debe cambiar los tipos de enemigos a generar
+        killCount = 0; // reinicia el contador para la nueva oleada
+        OnPhaseChanged?.Invoke(currentPhase);
 
         if (currentPhase == GamePhase.Jefe)
-            OnBossSpawnRequested?.Invoke(); // Dispara el evento específico para invocar al Jefe de la arena
+            OnBossSpawnRequested?.Invoke();
     }
 
     private void DefeatBoss()
     {
-        bossesDefeated++; 
+        bossesDefeated++;
         difficultyLevel++;
-        // Al derrotar al jefe, reiniciamos el conteo y volvemos a la Fase 1.
-        killCount = 0;
         AdvancePhase(GamePhase.Fase1);
     }
 

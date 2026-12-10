@@ -10551,14 +10551,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DifficultyScaler
   gameLoop: {fileID: 1045689836}
-  healthPerLevel: 0.4
-  damagePerLevel: 0.25
-  speedPerLevel: 0.06
-  spawnRatePerLevel: 0.1
-  healthPerMinute: 0.1
-  speedPerMinute: 0.02
-  maxSpeedMultiplier: 1.6
-  minSpawnIntervalMultiplier: 0.4
+  healthPerLevel: 0.15
+  damagePerLevel: 0.1
+  speedPerLevel: 0.03
+  spawnRatePerLevel: 0.05
+  healthPerMinute: 0.02
+  speedPerMinute: 0
+  maxSpeedMultiplier: 1.35
+  minSpawnIntervalMultiplier: 0.55
 --- !u!4 &960359516
 Transform:
   m_ObjectHideFlags: 0
@@ -11318,9 +11318,10 @@ MonoBehaviour:
   isGameActive: 0
   comboMultiplier: 1
   killCount: 0
-  killsForFase2: 1
-  killsForClimax: 1
-  killsForBoss: 1
+  baseEnemiesFase1: 8
+  baseEnemiesFase2: 12
+  baseEnemiesClimax: 16
+  extraEnemiesPerBoss: 2
 --- !u!4 &1045689837
 Transform:
   m_ObjectHideFlags: 0

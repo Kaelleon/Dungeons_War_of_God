@@ -41,37 +41,46 @@ public class EnemySpawner : MonoBehaviour
     {
         currentPhase = newPhase;
 
+        if (spawnCoroutine != null)
+        {
+            StopCoroutine(spawnCoroutine);
+            spawnCoroutine = null;
+        }
+
         if (currentPhase == ArcadeGameLoop.GamePhase.Fase1 ||
             currentPhase == ArcadeGameLoop.GamePhase.Fase2 ||
             currentPhase == ArcadeGameLoop.GamePhase.Climax)
         {
-            if (!isSpawning)
-            {
-                isSpawning = true;
-                spawnCoroutine = StartCoroutine(SpawnRoutine());
-            }
+            int enemiesToSpawn = gameLoop.GetRequiredKillsForCurrentPhase();
+            isSpawning = true;
+            spawnCoroutine = StartCoroutine(SpawnRoutine(enemiesToSpawn));
         }
         else
         {
             isSpawning = false;
-            if (spawnCoroutine != null)
-                StopCoroutine(spawnCoroutine);
         }
     }
 
-    private IEnumerator SpawnRoutine()
+    private IEnumerator SpawnRoutine(int maxToSpawn)
     {
-        while (isSpawning)
+        int spawned = 0;
+
+        while (isSpawning && spawned < maxToSpawn)
         {
             SpawnRandomEnemy();
+            spawned++;
+
+            if (spawned >= maxToSpawn) break; // ya salieron todos los de esta oleada
 
             float waitTime = 2f;
-            if (currentPhase == ArcadeGameLoop.GamePhase.Fase2) waitTime = 1.5f;
-            else if (currentPhase == ArcadeGameLoop.GamePhase.Climax) waitTime = 1f;
+            if (currentPhase == ArcadeGameLoop.GamePhase.Fase2) waitTime = 1.6f;
+            else if (currentPhase == ArcadeGameLoop.GamePhase.Climax) waitTime = 1.2f;
 
             if (difficulty != null) waitTime *= difficulty.SpawnIntervalMultiplier;
             yield return new WaitForSeconds(waitTime);
         }
+
+        isSpawning = false;
     }
 
     private void SpawnRandomEnemy()
