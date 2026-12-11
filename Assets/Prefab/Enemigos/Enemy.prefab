@@ -162,7 +162,7 @@ MonoBehaviour:
   isBoss: 0
   stunDuration: 0.2
   knockbackForce: 5
-  hitClip: {fileID: 0}
+  hitClip: {fileID: 8300000, guid: aa03cd349a2274942a7dbad62ec5f9af, type: 3}
   deathClip: {fileID: 0}
 --- !u!61 &-4726130721935391572
 BoxCollider2D:
@@ -247,7 +247,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d52e31aa119c4c4e8f6cb23a6316d0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySfx
-  windupClip: {fileID: 8300000, guid: 7e5f65c92b723fe43870e1d5343da480, type: 3}
+  windupClip: {fileID: 8300000, guid: aa03cd349a2274942a7dbad62ec5f9af, type: 3}
   hitClip: {fileID: 0}
 --- !u!114 &-7036928762737512400
 MonoBehaviour:

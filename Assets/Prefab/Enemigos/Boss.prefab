@@ -161,7 +161,7 @@ MonoBehaviour:
   maxHealth: 3000
   rewardChestPrefab: {fileID: 1512694608546463104, guid: 655285d8cd3a5f7449b4d26b172c744d, type: 3}
   hitClip: {fileID: 8300000, guid: 7e5f65c92b723fe43870e1d5343da480, type: 3}
-  deathClip: {fileID: 0}
+  deathClip: {fileID: 8300000, guid: 36c153a591d92bd44b59c6d39ec2e1d9, type: 3}
 --- !u!61 &1968432516335055200
 BoxCollider2D:
   m_ObjectHideFlags: 0
