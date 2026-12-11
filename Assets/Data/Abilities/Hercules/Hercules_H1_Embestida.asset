@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityName: "Embestida de Jabal\xED"
   description: "H\xE9rcules carga violentamente hacia adelante, arrastrando y aplastando
     a todos los enemigos en su camino."
-  icon: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
+  icon: {fileID: -855298285791758126, guid: 15ce2a28aaa48e945b02a3d835c5226b, type: 3}
   cooldown: 6
   abilitySound: {fileID: 0}
   dashSpeed: 20

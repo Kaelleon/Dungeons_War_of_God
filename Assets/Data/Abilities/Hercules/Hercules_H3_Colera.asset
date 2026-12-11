@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityName: "C\xF3lera del Semidi\xF3s"
   description: "Entra en un estado de furia brutal, aumentando enormemente su da\xF1o,
     velocidad de ataque y otorgando resistencia extrema por un tiempo limitado."
-  icon: {fileID: 6989642852348889387, guid: 0c02c91c291763243bc4ad8a2ef21008, type: 3}
+  icon: {fileID: -6470460504253458178, guid: 7b6391cd1dafd4446aadd54fe76b7f9d, type: 3}
   cooldown: 20
   abilitySound: {fileID: 0}
   duration: 5
